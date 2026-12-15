@@ -481,3 +481,42 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   .users-table td.actions .muted{display:block;max-width:82px;text-align:right;
     font-size:11.5px;line-height:1.35}
 }
+
+/* ---- Audit mobile admin menyeluruh ---- */
+@media (max-width:760px){
+  html,body{overflow-x:clip}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:100}
+  .admin-layout{display:block;padding-top:56px;min-height:0}
+  .admin-main{padding:16px 14px 34px;max-width:100%}
+  .page-head{align-items:flex-start;gap:10px;margin-bottom:12px}
+  .page-head h2{font-size:23px;line-height:1.2}
+  .page-head .btn-primary,.page-head a.btn-primary{width:100%;min-height:46px}
+  .muted{line-height:1.55}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi-card{padding:14px;min-width:0}
+  .kpi-card strong{font-size:24px}
+  .product-table-wrap{overflow:visible}
+  .product-table tr{padding:14px}
+  .product-form,.settings-form,.manage-card{padding:16px;border-radius:12px}
+  .product-form label,.settings-form label{font-size:13.5px}
+  .product-form input,.product-form select,.product-form textarea,
+  .settings-form input,.settings-form select,.settings-form textarea,
+  .inline-form input{font-size:16px;min-height:44px}
+  .form-actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .form-actions .btn-primary,.form-actions .btn-ghost,.form-actions button{width:100%;min-height:46px}
+  .inline-form{flex-wrap:nowrap}
+  .inline-form input{min-width:0}
+  .pagination{flex-wrap:wrap;justify-content:center;gap:7px}
+  .pagination a,.pagination span{min-width:40px;min-height:40px;display:grid;place-items:center}
+  .settings-index{grid-template-columns:minmax(0,1fr);gap:11px}
+  .settings-card{padding:16px}
+  .manage-grid{gap:12px}
+  .manage-list li{padding:11px 12px}
+  .notice{margin:0 0 14px;padding:12px 14px;line-height:1.5}
+  .login-wrap{padding:18px 14px}
+  .login-card{width:100%;padding:24px 18px}
+}
+@media (max-width:380px){
+  .kpi-grid{grid-template-columns:minmax(0,1fr)}
+  .topbar-store{display:none}
+}
