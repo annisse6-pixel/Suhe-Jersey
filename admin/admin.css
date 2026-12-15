@@ -564,3 +564,13 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
     color:var(--muted);font-size:12px;font-weight:700}
   .users-table td.actions .muted{max-width:none;text-align:left;font-size:13px}
 }
+
+/* ---- Tepi kartu pengguna dan form tambah admin sejajar persis ---- */
+@media (max-width:760px){
+  .users-table-wrap,.add-user-form{width:100%;max-width:100%;margin-left:0;margin-right:0;
+    box-sizing:border-box}
+  .users-table tr,.add-user-form{width:100%;max-width:100%;margin-left:0;margin-right:0;
+    padding:16px;border:1px solid var(--line);border-radius:12px;box-sizing:border-box}
+  .users-table .inline-form{grid-template-columns:minmax(0,1fr) 84px}
+  .users-table .inline-form .btn-small{width:84px;min-width:84px}
+}
