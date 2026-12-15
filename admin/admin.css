@@ -459,3 +459,25 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   .users-table .inline-form input{min-width:0;flex:1}
   .users-table .actions{justify-content:space-between}
 }
+
+/* ---- Kartu Pengguna Admin mobile lebih rapi ---- */
+@media (max-width:760px){
+  .users-table tr{position:relative;padding:16px}
+  .users-table td{padding:0}
+  .users-table td::before{display:none}
+  .users-table td[data-label="Username"]{display:block;padding-right:52px;text-align:left;
+    font-size:18px;line-height:1.3}
+  .users-table td[data-label="Dibuat"]{display:block;margin-top:3px;text-align:left;
+    color:var(--muted);font-size:12.5px}
+  .users-table td[data-label="Dibuat"]::before{display:inline;content:"Dibuat: ";
+    color:var(--muted);font-size:12.5px;font-weight:400}
+  .users-table td[data-label="Ganti Password"]{display:block;margin-top:14px;text-align:left}
+  .users-table td[data-label="Ganti Password"]::before{display:block;content:"Ganti Password";
+    margin-bottom:7px;color:var(--muted);font-size:12px;font-weight:700}
+  .users-table .inline-form{display:flex;gap:8px}
+  .users-table .inline-form input{height:44px}
+  .users-table .inline-form .btn-small{min-height:44px;padding:0 18px}
+  .users-table td.actions{position:absolute;top:14px;right:14px;display:block}
+  .users-table td.actions .muted{display:block;max-width:82px;text-align:right;
+    font-size:11.5px;line-height:1.35}
+}
