@@ -752,3 +752,10 @@ img,svg,video{max-width:100%;height:auto}
   .topbar-nav{order:1;width:auto;flex:1;margin:0;justify-content:flex-start}
   .sidebar{top:56px;height:calc(100dvh - 56px);max-height:calc(100dvh - 56px)}
 }
+
+/* ---- Panel filter tidak menimpa navbar dan tombol filter ---- */
+.topbar{z-index:100}
+@media (max-width:820px){
+  .filter-toggle{position:relative;z-index:90}
+  .sidebar{z-index:30;top:126px;height:calc(100dvh - 126px);max-height:calc(100dvh - 126px)}
+}
