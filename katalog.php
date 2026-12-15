@@ -53,6 +53,11 @@ require __DIR__ . '/includes/header.php';
       </div>
       <p class="result-count" id="resultCount"></p>
     </div>
+    <nav class="category-chips" aria-label="Kategori jersey">
+      <?php foreach ($categories as [$key, $label]): ?>
+      <button type="button" class="category-chip<?= $key === 'all' ? ' is-active' : '' ?>" data-filter="<?= e($key) ?>"><?= e($label) ?></button>
+      <?php endforeach; ?>
+    </nav>
     <div class="grid" id="productGrid">
       <?php foreach ($products as $p): ?>
       <article class="product" data-id="<?= (int) $p['id'] ?>"

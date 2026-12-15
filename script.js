@@ -215,8 +215,9 @@
   document.querySelectorAll('[data-filter]').forEach(function (btn) {
     btn.classList.toggle('is-active', btn.dataset.filter === activeFilter);
     btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
+      document.querySelectorAll('[data-filter]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.filter === btn.dataset.filter);
+      });
       activeFilter = btn.dataset.filter;
       applyFilter();
       closeSidebar();
