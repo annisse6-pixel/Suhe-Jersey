@@ -574,3 +574,38 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   .users-table .inline-form{grid-template-columns:minmax(0,1fr) 84px}
   .users-table .inline-form .btn-small{width:84px;min-width:84px}
 }
+
+/* ---- Akar masalah sejajar: tabel pengguna/log mobile jangan dipaksa lebar PC ---- */
+@media (max-width:760px){
+  .users-table,.log-table{min-width:0;width:100%;max-width:100%}
+  .users-table tbody,.log-table tbody,.users-table tr,.log-table tr{min-width:0}
+}
+
+/* ---- Pengguna Admin: tambah + ganti password sejajar, daftar user di bawah ---- */
+.user-top-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;margin-top:18px}
+.user-card{display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:22px;box-shadow:var(--shadow-card);box-sizing:border-box}
+.user-card h3,.user-list-title{margin:0;font-size:18px}
+.user-card label,.user-edit-form label{display:block;font-weight:600;font-size:14px}
+.user-card input,.user-edit-form input{display:block;width:100%;box-sizing:border-box;margin-top:7px;
+  min-height:44px;padding:11px 14px;border:1px solid #e2e8f0;border-radius:9px;font:inherit;background:#f8fafc}
+.user-card .btn-primary{margin-top:auto;min-height:46px}
+.user-list-title{margin:26px 0 12px}
+.user-list{display:grid;gap:12px}
+.user-row{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:18px 64px 18px 18px;box-shadow:var(--shadow-card);box-sizing:border-box}
+.user-edit-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.user-row-meta{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.user-edit-form .btn-primary{min-height:44px;padding:0 22px}
+.user-delete-form{position:absolute;top:16px;right:16px;margin:0}
+.user-login-note{position:absolute;top:20px;right:16px;font-size:12px}
+@media (max-width:760px){
+  .user-top-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .user-card{width:100%;padding:16px}
+  .user-row{width:100%;padding:16px}
+  .user-edit-form{grid-template-columns:minmax(0,1fr);gap:12px}
+  .user-edit-form .btn-primary{width:100%;min-height:46px}
+  .user-delete-form{top:14px;right:14px}
+  .user-login-note{top:16px;right:14px}
+  .user-edit-form label:first-of-type{padding-right:48px}
+}

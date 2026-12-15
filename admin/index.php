@@ -278,6 +278,45 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+
+    if ($action === 'update_user') {
+        $old = strtolower(trim((string) ($_POST['old_username'] ?? '')));
+        $username = strtolower(trim((string) ($_POST['username'] ?? '')));
+        $password = (string) ($_POST['new_password'] ?? '');
+        $users = loadUsers($usersFile, $ADMIN_PASSWORD);
+        $exists = false;
+        foreach ($users as $u) {
+            if (($u['username'] ?? '') === $username && $username !== $old) $exists = true;
+        }
+        if (!preg_match('/^[a-z0-9_.-]{3,30}$/', $username)) {
+            $_SESSION['notice'] = 'Username harus 3-30 karakter: huruf kecil, angka, titik, strip, atau underscore.';
+        } elseif ($exists) {
+            $_SESSION['notice'] = 'Username "' . $username . '" sudah dipakai.';
+        } elseif ($password !== '' && strlen($password) < 6) {
+            $_SESSION['notice'] = 'Password baru minimal 6 karakter, atau kosongkan kalau tidak diganti.';
+        } else {
+            $done = false;
+            foreach ($users as &$u) {
+                if (($u['username'] ?? '') === $old) {
+                    $u['username'] = $username;
+                    if ($password !== '') $u['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
+                    $done = true;
+                }
+            }
+            unset($u);
+            if ($done) {
+                saveUsers($usersFile, $users);
+                if ($old === $currentUser) $_SESSION['suhe_user'] = $username;
+                addLog($logFile, $currentUser, 'Ubah user: ' . $old . ' menjadi ' . $username);
+                $_SESSION['notice'] = 'User "' . $username . '" tersimpan.';
+            } else {
+                $_SESSION['notice'] = 'User tidak ditemukan.';
+            }
+        }
+        header('Location: ./?view=users');
+        exit;
+    }
+
     if ($action === 'save_settings' || $action === 'save_wa') {
         // Simpan HANYA bagian yang sedang dibuka, field bagian lain
         // tidak disentuh sama sekali.
@@ -568,7 +607,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20">
+<link rel="stylesheet" href="admin.css?v=22">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -836,50 +875,62 @@ if ($view === 'edit') {
     <?php elseif ($view === 'users'): ?>
       <div class="page-head"><h2>Pengguna Admin</h2></div>
       <p class="muted">User di sini yang bisa login ke halaman admin. Password tersimpan terenkripsi (hash), tidak bisa dilihat siapa pun.</p>
-      <div class="table-wrap users-table-wrap">
-      <table class="users-table">
-        <thead><tr><th>Username</th><th>Dibuat</th><th>Ganti Password</th><th class="actions-head">Aksi</th></tr></thead>
-        <tbody>
-        <?php foreach ($adminUsers as $u): ?>
-          <tr>
-            <td data-label="Username"><strong><?= e($u['username']) ?></strong><?= $u['username'] === $currentUser ? ' <span class="muted">(kamu)</span>' : '' ?></td>
-            <td data-label="Dibuat"><?= e($u['created_at'] ?? '-') ?></td>
-            <td data-label="Ganti Password">
-              <form class="inline-form" method="post">
-                <?= csrfField() ?>
-                <input type="hidden" name="username" value="<?= e($u['username']) ?>">
-                <input type="password" name="new_password" required minlength="6" placeholder="Password baru">
-                <button type="submit" name="action" value="reset_user_password" class="btn-small">Ganti</button>
-              </form>
-            </td>
-            <td class="actions" data-label="Aksi">
-              <?php if ($u['username'] === $currentUser): ?>
-                <span class="muted">Sedang login</span>
-              <?php else: ?>
-              <form method="post" onsubmit="return confirm('Hapus user <?= e(addslashes($u['username'])) ?>? Dia tidak bisa login lagi.')">
-                <?= csrfField() ?>
-                <input type="hidden" name="username" value="<?= e($u['username']) ?>">
-                <button type="submit" name="action" value="delete_user" class="btn-small btn-danger btn-icon" title="Hapus user" aria-label="Hapus user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
-              </form>
-              <?php endif; ?>
-            </td>
-          </tr>
-        <?php endforeach; ?>
-        </tbody>
-      </table>
-      </div>
-      <form class="product-form add-user-form" method="post">
-        <?= csrfField() ?>
-        <label>Username user baru
-          <input type="text" name="username" required pattern="[a-z0-9_.-]{3,30}" placeholder="Contoh: kasir1">
-        </label>
-        <label>Password user baru (minimal 6 karakter)
-          <input type="password" name="password" required minlength="6" autocomplete="new-password">
-        </label>
-        <div class="form-actions">
+
+      <div class="user-top-grid">
+        <form class="user-card" method="post">
+          <?= csrfField() ?>
+          <h3>Tambah Admin</h3>
+          <label>Username user baru
+            <input type="text" name="username" required pattern="[a-z0-9_.-]{3,30}" placeholder="Contoh: kasir1">
+          </label>
+          <label>Password user baru (minimal 6 karakter)
+            <input type="password" name="password" required minlength="6" autocomplete="new-password">
+          </label>
           <button type="submit" name="action" value="add_user" class="btn-primary">+ Tambah User Admin</button>
+        </form>
+
+        <form class="user-card" method="post">
+          <?= csrfField() ?>
+          <input type="hidden" name="username" value="<?= e($currentUser) ?>">
+          <h3>Ganti Password</h3>
+          <label>Username kamu
+            <input type="text" value="<?= e($currentUser) ?>" disabled>
+          </label>
+          <label>Password baru (minimal 6 karakter)
+            <input type="password" name="new_password" required minlength="6" autocomplete="new-password" placeholder="Password baru">
+          </label>
+          <button type="submit" name="action" value="reset_user_password" class="btn-primary">Ganti Password</button>
+        </form>
+      </div>
+
+      <h3 class="user-list-title">User yang Bisa Login</h3>
+      <div class="user-list">
+        <?php foreach ($adminUsers as $u): ?>
+        <div class="user-row">
+          <form class="user-edit-form" method="post">
+            <?= csrfField() ?>
+            <input type="hidden" name="old_username" value="<?= e($u['username']) ?>">
+            <label>Nama User<?= $u['username'] === $currentUser ? ' (kamu)' : '' ?>
+              <input type="text" name="username" required pattern="[a-z0-9_.-]{3,30}" value="<?= e($u['username']) ?>">
+            </label>
+            <label>Password Baru
+              <input type="password" name="new_password" minlength="6" autocomplete="new-password" placeholder="Kosongkan kalau tidak diganti">
+            </label>
+            <div class="user-row-meta">Dibuat: <?= e($u['created_at'] ?? '-') ?></div>
+            <button type="submit" name="action" value="update_user" class="btn-primary">Simpan</button>
+          </form>
+          <?php if ($u['username'] === $currentUser): ?>
+            <span class="muted user-login-note">Sedang login</span>
+          <?php else: ?>
+          <form method="post" class="user-delete-form" onsubmit="return confirm('Hapus user <?= e(addslashes($u['username'])) ?>? Dia tidak bisa login lagi.')">
+            <?= csrfField() ?>
+            <input type="hidden" name="username" value="<?= e($u['username']) ?>">
+            <button type="submit" name="action" value="delete_user" class="btn-small btn-danger btn-icon" title="Hapus user" aria-label="Hapus user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+          </form>
+          <?php endif; ?>
         </div>
-      </form>
+        <?php endforeach; ?>
+      </div>
 
     <?php elseif ($view === 'log'): ?>
       <div class="page-head"><h2>Riwayat Login/Keluar</h2></div>
