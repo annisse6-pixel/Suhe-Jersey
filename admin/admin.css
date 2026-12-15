@@ -520,3 +520,20 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   .kpi-grid{grid-template-columns:minmax(0,1fr)}
   .topbar-store{display:none}
 }
+
+/* ---- Pengguna Admin tidak keluar kotak ---- */
+.users-table-wrap{width:100%;max-width:100%;box-sizing:border-box}
+.users-table{width:100%;table-layout:fixed}
+.users-table th:nth-child(1){width:24%}
+.users-table th:nth-child(2){width:20%}
+.users-table th:nth-child(3){width:42%}
+.users-table th:nth-child(4){width:14%}
+.users-table td{min-width:0;overflow-wrap:anywhere}
+.users-table .inline-form{display:flex;width:100%;min-width:0;gap:8px}
+.users-table .inline-form input{flex:1 1 auto;width:0;min-width:0;box-sizing:border-box}
+.users-table .inline-form .btn-small{flex:none}
+@media (max-width:760px){
+  .users-table,.users-table tbody,.users-table tr{width:100%;max-width:100%;box-sizing:border-box}
+  .users-table tr{margin-left:0;margin-right:0}
+  .users-table td{max-width:100%;box-sizing:border-box}
+}
