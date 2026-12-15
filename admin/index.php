@@ -532,7 +532,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=9">
+<link rel="stylesheet" href="admin.css?v=10">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -671,11 +671,11 @@ if ($view === 'edit') {
             <td><?php if ($p['badge'] === 'new'): ?><span class="badge badge-new">NEW</span><?php elseif ($p['badge'] === 'sale'): ?><span class="badge badge-sale">SALE</span><?php else: ?><span class="muted">—</span><?php endif; ?></td>
             <td><?php if (($p['status'] ?? 'terbit') === 'draft'): ?><span class="badge badge-draft">DRAFT</span><?php else: ?><span class="badge badge-terbit">TERBIT</span><?php endif; ?></td>
             <td class="actions">
-              <a class="btn-small" href="./?view=edit&id=<?= (int) $p['id'] ?>">Edit</a>
+              <a class="btn-small btn-icon" href="./?view=edit&id=<?= (int) $p['id'] ?>" title="Edit produk" aria-label="Edit produk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></a>
               <form method="post" onsubmit="return confirm('Hapus produk <?= e(addslashes($p['name'])) ?>?')">
                 <?= csrfField() ?>
                 <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
-                <button type="submit" name="action" value="delete" class="btn-small btn-danger">Hapus</button>
+                <button type="submit" name="action" value="delete" class="btn-small btn-danger btn-icon" title="Hapus produk" aria-label="Hapus produk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
               </form>
             </td>
           </tr>
@@ -755,7 +755,7 @@ if ($view === 'edit') {
               <form method="post" onsubmit="return confirm('Hapus user <?= e(addslashes($u['username'])) ?>? Dia tidak bisa login lagi.')">
                 <?= csrfField() ?>
                 <input type="hidden" name="username" value="<?= e($u['username']) ?>">
-                <button type="submit" name="action" value="delete_user" class="btn-small btn-danger">Hapus</button>
+                <button type="submit" name="action" value="delete_user" class="btn-small btn-danger btn-icon" title="Hapus user" aria-label="Hapus user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
               </form>
               <?php endif; ?>
             </td>

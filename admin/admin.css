@@ -388,3 +388,11 @@ td.actions .btn-small{display:inline-flex;align-items:center;justify-content:cen
   .kpi-grid{grid-template-columns:minmax(0,1fr)}
   .admin-main{padding-inline:12px}
 }
+
+/* ---- Aksi admin ikon sejajar lurus ---- */
+td.actions{display:flex;align-items:center;gap:8px;white-space:nowrap;vertical-align:middle}
+td.actions form{margin:0;display:inline-flex;align-items:center}
+td.actions .btn-icon{display:inline-grid;place-items:center;width:38px;height:38px;min-width:38px;
+  padding:0;border-radius:10px;line-height:1}
+td.actions .btn-icon svg{width:18px;height:18px;display:block}
+.actions-head{text-align:left}
