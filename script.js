@@ -221,7 +221,6 @@
       });
       activeFilter = btn.dataset.filter;
       applyFilter();
-      closeSidebar();
     });
   });
   function resetFilter() {
@@ -234,7 +233,6 @@
       radio.checked = radio.value === 'all';
     });
     applyFilter();
-    closeSidebar();
   }
   var resetBtn = document.getElementById('resetFilter');
   if (resetBtn) resetBtn.addEventListener('click', resetFilter);
@@ -243,7 +241,7 @@
   });
   if (searchInput) searchInput.addEventListener('input', applyFilter);
   document.querySelectorAll('input[name="price"]').forEach(function (radio) {
-    radio.addEventListener('change', function () { applyFilter(); closeSidebar(); });
+    radio.addEventListener('change', applyFilter);
   });
 
   /* ---------- Sidebar mobile ---------- */

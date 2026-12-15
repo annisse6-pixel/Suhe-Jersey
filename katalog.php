@@ -16,7 +16,7 @@ require __DIR__ . '/includes/header.php';
 <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 <main class="layout" id="katalog">
   <aside class="sidebar" id="sidebar" aria-label="Pencarian, kategori, dan filter produk">
-    <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Tutup filter">×</button>
+    
     <div class="side-group side-group-first">
       <h2><?= e($profile['catalog_search_heading']) ?></h2>
       <label class="search">
@@ -44,6 +44,7 @@ require __DIR__ . '/includes/header.php';
     <div class="side-group side-group-last">
       <button type="button" class="side-link" data-info="size">Panduan Ukuran (Size Guide)</button>
       <button type="button" class="side-link side-reset" id="resetFilter">Reset Filter</button>
+      <button type="button" class="side-link sidebar-close" id="sidebarClose">Lihat Hasil</button>
     </div>
   </aside>
 
