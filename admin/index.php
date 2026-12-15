@@ -195,6 +195,13 @@ $settingsSections = [
     ],
 ];
 
+// Pengaturan yang ditampilkan dulu: hanya yang customer perlu ganti di web.
+// Bagian lain tetap ada di kode, tinggal ditampilkan lagi kalau diminta.
+$visibleSettings = ['identitas', 'profil', 'kontak', 'mata-uang'];
+$settingsSections = array_filter($settingsSections, function ($key) use ($visibleSettings) {
+    return in_array($key, $visibleSettings, true);
+}, ARRAY_FILTER_USE_KEY);
+
 // ---- Aksi admin (wajib login) ----
 if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
     checkCsrf();
@@ -360,6 +367,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $badge = $_POST['badge'] ?? '';
         if (!in_array($badge, ['', 'new', 'sale'], true)) $badge = '';
         $desc = trim((string) ($_POST['desc'] ?? ''));
+        $status = ($_POST['status'] ?? 'terbit') === 'draft' ? 'draft' : 'terbit';
 
         if ($name === '' || $price <= 0) {
             $_SESSION['notice'] = 'Nama dan harga produk wajib diisi dengan benar.';
@@ -389,7 +397,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($data['products'] as &$p) {
                 if ((int) $p['id'] === $id) {
                     $p = ['id' => $id, 'name' => $name, 'price' => $price, 'category' => $category,
-                          'badge' => $badge, 'desc' => $desc, 'image' => $image];
+                          'badge' => $badge, 'desc' => $desc, 'image' => $image, 'status' => $status];
                 }
             }
             unset($p);
@@ -398,7 +406,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $maxId = 0;
             foreach ($data['products'] as $p) $maxId = max($maxId, (int) $p['id']);
             $data['products'][] = ['id' => $maxId + 1, 'name' => $name, 'price' => $price,
-                'category' => $category, 'badge' => $badge, 'desc' => $desc, 'image' => $image];
+                'category' => $category, 'badge' => $badge, 'desc' => $desc, 'image' => $image, 'status' => $status];
             $_SESSION['notice'] = 'Produk "' . $name . '" ditambahkan.';
         }
         saveData($dataFile, $data);
@@ -525,12 +533,13 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css?v=8">
+<link rel="icon" href="../<?= e($adminLogo) ?>">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
 <main class="login-wrap">
   <form class="login-card" method="post">
-    <span class="dummy-logo admin-dummy-logo" role="img" aria-label="Logo dummy">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
+    <img src="../<?= e($adminLogo) ?>" alt="Logo <?= e($adminStoreName) ?>">
     <h1>Admin <?= e($adminStoreName) ?></h1>
     <p>Masuk buat kelola produk, nomor WA toko, dan user admin.</p>
     <?php if ($error): ?><p class="alert alert-error"><?= e($error) ?></p><?php endif; ?>
@@ -548,7 +557,7 @@ if ($view === 'edit') {
 <header class="topbar">
   <div class="topbar-left">
     <a class="topbar-brand" href="./">
-      <span class="dummy-logo admin-dummy-logo" role="img" aria-label="Logo dummy">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
+      <img src="../<?= e($adminLogo) ?>" alt="Logo <?= e($adminStoreName) ?>">
       <span><?= e($adminStoreName) ?> <em>Admin</em></span>
     </a>
     <button class="icon-btn" id="sidebarToggle" type="button" aria-label="Buka/tutup menu samping">
@@ -652,7 +661,7 @@ if ($view === 'edit') {
       <p class="muted"><?= $totalProduk ?> produk tampil di toko. Nomor WA toko saat ini: <strong>+<?= e($data['wa']) ?></strong></p>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>Foto</th><th>Nama</th><th>Harga</th><th>Kategori</th><th>Badge</th><th class="actions-head">Aksi</th></tr></thead>
+        <thead><tr><th>Foto</th><th>Nama</th><th>Harga</th><th>Kategori</th><th>Badge</th><th>Status</th><th class="actions-head">Aksi</th></tr></thead>
         <tbody>
         <?php foreach ($data['products'] as $p): ?>
           <tr>
@@ -661,6 +670,7 @@ if ($view === 'edit') {
             <td><?= rupiah($p['price']) ?></td>
             <td><?= e($categories[$p['category']] ?? $p['category']) ?></td>
             <td><?php if ($p['badge'] === 'new'): ?><span class="badge badge-new">NEW</span><?php elseif ($p['badge'] === 'sale'): ?><span class="badge badge-sale">SALE</span><?php else: ?><span class="muted">—</span><?php endif; ?></td>
+            <td><?php if (($p['status'] ?? 'terbit') === 'draft'): ?><span class="badge badge-draft">DRAFT</span><?php else: ?><span class="badge badge-terbit">TERBIT</span><?php endif; ?></td>
             <td class="actions">
               <a class="btn-small" href="./?view=edit&id=<?= (int) $p['id'] ?>">Edit</a>
               <form method="post" onsubmit="return confirm('Hapus produk <?= e(addslashes($p['name'])) ?>?')">
@@ -699,6 +709,12 @@ if ($view === 'edit') {
             <option value=""<?= empty($p['badge']) ? ' selected' : '' ?>>Tidak ada</option>
             <option value="new"<?= ($p['badge'] ?? '') === 'new' ? ' selected' : '' ?>>NEW (New Arrivals)</option>
             <option value="sale"<?= ($p['badge'] ?? '') === 'sale' ? ' selected' : '' ?>>SALE (Sale / Outlet)</option>
+          </select>
+        </label>
+        <label>Status katalog
+          <select name="status">
+            <option value="terbit"<?= ($p['status'] ?? 'terbit') !== 'draft' ? ' selected' : '' ?>>Terbit — tampil di katalog web</option>
+            <option value="draft"<?= ($p['status'] ?? '') === 'draft' ? ' selected' : '' ?>>Draft — hanya di admin, belum tampil</option>
           </select>
         </label>
         <label>Deskripsi singkat
@@ -828,7 +844,7 @@ if ($view === 'edit') {
         <fieldset class="settings-group">
           <legend>Identitas &amp; Logo</legend>
           <div class="logo-setting">
-            <span class="dummy-logo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
+            <img class="form-preview logo-preview" src="../<?= e($adminLogo) ?>" alt="Logo sekarang">
             <div>
               <label>Logo toko (JPG/PNG/WebP, maks 5 MB)
                 <input type="file" name="logo" accept=".jpg,.jpeg,.png,.webp">

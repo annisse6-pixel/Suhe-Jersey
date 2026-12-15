@@ -7,7 +7,10 @@ if (is_file($dataFile)) {
     $decoded = json_decode((string) file_get_contents($dataFile), true);
     if (is_array($decoded)) $data = array_merge($data, $decoded);
 }
-$products = $data['products'] ?? [];
+// Katalog web hanya menampilkan produk terbit; draft hanya terlihat di admin.
+$products = array_values(array_filter($data['products'] ?? [], function ($p) {
+    return ($p['status'] ?? 'terbit') !== 'draft';
+}));
 $wa = preg_replace('/\D+/', '', (string) ($data['wa'] ?? '6281234567890'));
 // Profil usaha: data asli belum ada, default-nya placeholder berlabel jelas.
 // Isi aslinya diedit lewat admin/ menu Pengaturan Toko & Profil.
@@ -199,6 +202,7 @@ $navItems = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="<?= e($logoUrl) ?>">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($profile['meta_description']) ?>">
 <meta name="theme-color" content="#0b2e1a">

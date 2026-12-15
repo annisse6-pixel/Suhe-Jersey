@@ -320,3 +320,12 @@ img{max-width:100%}
 .admin-dummy-photo{width:132px;min-height:72px}
 .admin-dummy-preview{width:min(240px,100%);min-height:120px}
 .dummy-field{display:grid;gap:8px;font-weight:650}
+
+/* ---- Tombol Edit/Hapus sejajar + status draft ---- */
+td.actions{display:flex;align-items:center;gap:8px;white-space:nowrap}
+td.actions form{margin:0;display:inline-flex}
+td.actions .btn-small{display:inline-flex;align-items:center;justify-content:center;
+  min-width:72px;height:36px;padding:0 16px;line-height:1}
+.actions-head{text-align:left}
+.badge-draft{background:#fef3c7;color:#92400e}
+.badge-terbit{background:#dcfce7;color:#166534}
