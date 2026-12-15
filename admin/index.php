@@ -704,9 +704,9 @@ if ($view === 'edit') {
         <label>Deskripsi singkat
           <textarea name="desc" rows="3" placeholder="Cerita singkat jersey ini..."><?= e($p['desc'] ?? '') ?></textarea>
         </label>
-        <div class="dummy-field"><span>Foto produk</span>
-          <span class="dummy-photo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
-        </div>
+        <label>Foto produk <?= $p ? '(kosongkan kalau tidak diganti)' : '' ?>
+          <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp">
+        </label>
         <?php if ($p): ?><span class="dummy-photo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span><?php endif; ?>
         <div class="form-actions">
           <a class="btn-ghost" href="./">Batal</a>
@@ -830,9 +830,15 @@ if ($view === 'edit') {
           <div class="logo-setting">
             <span class="dummy-logo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
             <div>
-              <div class="dummy-field"><span>Logo toko</span>
-                <span class="dummy-logo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
-              </div>
+              <label>Logo toko (JPG/PNG/WebP, maks 5 MB)
+                <input type="file" name="logo" accept=".jpg,.jpeg,.png,.webp">
+                <small class="field-hint">Nanti tampil di web kalau foto sudah diaktifkan. Sekarang web dan admin hanya dummy, tanpa foto.</small>
+              </label>
+              <?php if (!empty($profile['logo'])): ?>
+              <label class="check-label">
+                <input type="checkbox" name="reset_logo" value="1"> Kembali ke logo bawaan
+              </label>
+              <?php endif; ?>
             </div>
           </div>
           <?php
