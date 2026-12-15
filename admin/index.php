@@ -568,7 +568,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=17">
+<link rel="stylesheet" href="admin.css?v=18">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -868,7 +868,7 @@ if ($view === 'edit') {
         </tbody>
       </table>
       </div>
-      <form class="product-form" method="post">
+      <form class="product-form add-user-form" method="post">
         <?= csrfField() ?>
         <label>Username user baru
           <input type="text" name="username" required pattern="[a-z0-9_.-]{3,30}" placeholder="Contoh: kasir1">

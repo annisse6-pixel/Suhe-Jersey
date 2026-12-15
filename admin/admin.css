@@ -537,3 +537,15 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   .users-table tr{margin-left:0;margin-right:0}
   .users-table td{max-width:100%;box-sizing:border-box}
 }
+
+/* ---- Form tambah admin mobile sejajar penuh, PC tetap ---- */
+@media (max-width:760px){
+  .add-user-form{display:block;width:100%;max-width:100%;box-sizing:border-box;
+    margin:14px 0 0;padding:16px}
+  .add-user-form label{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:0 0 14px}
+  .add-user-form input{display:block;width:100%;max-width:100%;box-sizing:border-box;
+    margin-top:7px;min-height:46px}
+  .add-user-form .form-actions{display:block;width:100%;margin:2px 0 0}
+  .add-user-form .btn-primary{display:block;width:100%;max-width:100%;box-sizing:border-box;
+    min-height:48px;margin:0}
+}
