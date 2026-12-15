@@ -607,7 +607,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=23">
+<link rel="stylesheet" href="admin.css?v=24">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -904,32 +904,13 @@ if ($view === 'edit') {
       </div>
 
       <h3 class="user-list-title">User yang Sedang Login</h3>
-      <div class="user-list">
-        <?php foreach ($adminUsers as $u): ?>
-        <div class="user-row">
-          <form class="user-edit-form" method="post">
-            <?= csrfField() ?>
-            <input type="hidden" name="old_username" value="<?= e($u['username']) ?>">
-            <label>Nama User<?= $u['username'] === $currentUser ? ' (kamu)' : '' ?>
-              <input type="text" name="username" required pattern="[a-z0-9_.-]{3,30}" value="<?= e($u['username']) ?>">
-            </label>
-            <label>Password Baru
-              <input type="password" name="new_password" minlength="6" autocomplete="new-password" placeholder="Kosongkan kalau tidak diganti">
-            </label>
-            <div class="user-row-meta">Dibuat: <?= e($u['created_at'] ?? '-') ?></div>
-            <button type="submit" name="action" value="update_user" class="btn-primary">Simpan</button>
-          </form>
-          <?php if ($u['username'] === $currentUser): ?>
-            <span class="muted user-login-note">Sedang login</span>
-          <?php else: ?>
-          <form method="post" class="user-delete-form" onsubmit="return confirm('Hapus user <?= e(addslashes($u['username'])) ?>? Dia tidak bisa login lagi.')">
-            <?= csrfField() ?>
-            <input type="hidden" name="username" value="<?= e($u['username']) ?>">
-            <button type="submit" name="action" value="delete_user" class="btn-small btn-danger btn-icon" title="Hapus user" aria-label="Hapus user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
-          </form>
-          <?php endif; ?>
+      <div class="current-user-card">
+        <div class="current-user-avatar"><?= e(strtoupper(substr($currentUser, 0, 1))) ?></div>
+        <div class="current-user-info">
+          <strong><?= e($currentUser) ?></strong>
+          <span>Administrator</span>
         </div>
-        <?php endforeach; ?>
+        <span class="badge badge-terbit">AKTIF</span>
       </div>
 
     <?php elseif ($view === 'log'): ?>

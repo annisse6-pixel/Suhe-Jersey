@@ -609,3 +609,13 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   .user-login-note{top:16px;right:14px}
   .user-edit-form label:first-of-type{padding-right:48px}
 }
+
+/* ---- User sedang login: nama, peran, status aktif ---- */
+.current-user-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:18px;box-shadow:var(--shadow-card);box-sizing:border-box}
+.current-user-avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;font-size:20px}
+.current-user-info{display:grid;gap:2px;min-width:0;flex:1}
+.current-user-info strong{font-size:18px;overflow-wrap:anywhere}
+.current-user-info span{color:var(--muted);font-size:13px}
+@media (max-width:760px){.current-user-card{width:100%;padding:16px}}
