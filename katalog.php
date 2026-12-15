@@ -13,8 +13,10 @@ require __DIR__ . '/includes/header.php';
 
 <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ Filter &amp; Kategori</button>
 
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 <main class="layout" id="katalog">
   <aside class="sidebar" id="sidebar" aria-label="Pencarian, kategori, dan filter produk">
+    <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Tutup filter">×</button>
     <div class="side-group side-group-first">
       <h2><?= e($profile['catalog_search_heading']) ?></h2>
       <label class="search">

@@ -242,23 +242,29 @@
   });
   if (searchInput) searchInput.addEventListener('input', applyFilter);
   document.querySelectorAll('input[name="price"]').forEach(function (radio) {
-    radio.addEventListener('change', applyFilter);
+    radio.addEventListener('change', function () { applyFilter(); closeSidebar(); });
   });
 
   /* ---------- Sidebar mobile ---------- */
   var sidebar = document.getElementById('sidebar');
   var filterToggle = document.getElementById('filterToggle');
+  var sidebarBackdrop = document.getElementById('sidebarBackdrop');
+  var sidebarClose = document.getElementById('sidebarClose');
   function closeSidebar() {
     if (!sidebar || !filterToggle) return;
     sidebar.classList.remove('is-open');
     filterToggle.setAttribute('aria-expanded', 'false');
+    if (sidebarBackdrop) sidebarBackdrop.hidden = true;
   }
   if (sidebar && filterToggle) {
     filterToggle.addEventListener('click', function () {
       var open = sidebar.classList.toggle('is-open');
       filterToggle.setAttribute('aria-expanded', String(open));
+      if (sidebarBackdrop) sidebarBackdrop.hidden = !open;
     });
   }
+  if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
+  if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
 
   /* ---------- Modal umum ---------- */
   function openModal(id) {
