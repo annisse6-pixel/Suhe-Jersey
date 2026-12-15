@@ -166,6 +166,9 @@ function waDisplay($wa) {
     return '+' . $wa;
 }
 function e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
+$customCategories = is_array($data['custom_categories'] ?? null) ? $data['custom_categories'] : [];
+$badgeLabels = array_merge(['new' => 'NEW', 'sale' => 'SALE'],
+    is_array($data['custom_badges'] ?? null) ? $data['custom_badges'] : []);
 $categories = [
     ['all', $profile['cat_all']],
     ['new', $profile['cat_new']],
@@ -175,6 +178,7 @@ $categories = [
     ['accessories', $profile['cat_accessories']],
     ['sale', $profile['cat_sale']],
 ];
+foreach ($customCategories as $slug => $label) $categories[] = [$slug, $label];
 // Kategori kosong (mis. Accessories sebelum ada produknya) disembunyikan
 // dari menu supaya pengunjung tidak masuk ke daftar kosong.
 $categories = array_values(array_filter($categories, function ($c) use ($products) {

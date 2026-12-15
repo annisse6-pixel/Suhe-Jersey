@@ -49,12 +49,12 @@ if ($product) {
   <section class="product-detail" aria-label="Detail <?= e($product['name'] ?? 'jersey') ?>">
     <div class="product-detail-media">
       <?php if (!empty($product['badge'])): ?>
-      <span class="badge badge-<?= e($product['badge']) ?>"><?= $product['badge'] === 'new' ? 'NEW' : 'SALE' ?></span>
+      <span class="badge badge-<?= e($product['badge']) ?>"><?= e(strtoupper($badgeLabels[$product['badge']] ?? $product['badge'])) ?></span>
       <?php endif; ?>
       <div class="dummy-photo dummy-photo-large" role="img" aria-label="Foto produk dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
     </div>
     <div class="product-detail-body">
-      <p class="summary-kicker"><?= e($categoryLabels[$product['category'] ?? ''] ?? ($product['category'] ?? 'Jersey')) ?><?php if (!empty($product['badge'])): ?> · <?= $product['badge'] === 'new' ? 'New Arrivals' : 'Sale / Outlet' ?><?php endif; ?></p>
+      <p class="summary-kicker"><?= e($categoryLabels[$product['category'] ?? ''] ?? ($product['category'] ?? 'Jersey')) ?><?php if (!empty($product['badge'])): ?> · <?= e($badgeLabels[$product['badge']] ?? $product['badge']) ?><?php endif; ?></p>
       <h1><?= e($product['name'] ?? '') ?></h1>
       <p class="product-detail-price" data-price-idr="<?= (int) ($product['price'] ?? 0) ?>"><?= rupiah($product['price'] ?? 0) ?></p>
       <p class="modal-desc"><?= e($product['desc'] ?? '') ?></p>
@@ -91,7 +91,7 @@ if ($product) {
         <a class="card-link" href="product.php?id=<?= (int) $p['id'] ?>" aria-label="Lihat detail <?= e($p['name'] ?? '') ?>">
           <span class="card">
             <?php if (!empty($p['badge'])): ?>
-            <span class="badge badge-<?= e($p['badge']) ?>"><?= $p['badge'] === 'new' ? 'NEW' : 'SALE' ?></span>
+            <span class="badge badge-<?= e($p['badge']) ?>"><?= e(strtoupper($badgeLabels[$p['badge']] ?? $p['badge'])) ?></span>
             <?php endif; ?>
             <div class="dummy-photo" role="img" aria-label="Foto produk dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
           </span>

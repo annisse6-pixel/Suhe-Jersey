@@ -358,6 +358,36 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+
+    if (in_array($action, ['add_category', 'delete_category', 'add_badge', 'delete_badge'], true)) {
+        $isCategory = strpos($action, 'category') !== false;
+        $key = $isCategory ? 'custom_categories' : 'custom_badges';
+        if (!is_array($data[$key] ?? null)) $data[$key] = [];
+        if (strpos($action, 'add_') === 0) {
+            $label = trim((string) ($_POST['label'] ?? ''));
+            $slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($label)), '-');
+            if ($label === '' || $slug === '') {
+                $_SESSION['notice'] = 'Nama tidak boleh kosong.';
+            } elseif (isset($data[$key][$slug]) || in_array($slug, ['all','new','sale','indonesian-clubs','goalkeeper','custom-jerseys','accessories'], true)) {
+                $_SESSION['notice'] = '"' . $label . '" sudah ada.';
+            } else {
+                $data[$key][$slug] = $label;
+                saveData($dataFile, $data);
+                $_SESSION['notice'] = ($isCategory ? 'Kategori' : 'Badge') . ' "' . $label . '" ditambahkan.';
+            }
+        } else {
+            $slug = (string) ($_POST['slug'] ?? '');
+            if (isset($data[$key][$slug])) {
+                $label = $data[$key][$slug];
+                unset($data[$key][$slug]);
+                saveData($dataFile, $data);
+                $_SESSION['notice'] = ($isCategory ? 'Kategori' : 'Badge') . ' "' . $label . '" dihapus.';
+            }
+        }
+        header('Location: ./?view=kategori');
+        exit;
+    }
+
     if ($action === 'save_product') {
         $id = (int) ($_POST['id'] ?? 0);
         $name = trim((string) ($_POST['name'] ?? ''));
@@ -365,7 +395,9 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $category = $_POST['category'] ?? 'indonesian-clubs';
         if (!isset($categories[$category])) $category = 'indonesian-clubs';
         $badge = $_POST['badge'] ?? '';
-        if (!in_array($badge, ['', 'new', 'sale'], true)) $badge = '';
+        $allowedBadges = array_merge(['', 'new', 'sale'],
+            array_keys(is_array($data['custom_badges'] ?? null) ? $data['custom_badges'] : []));
+        if (!in_array($badge, $allowedBadges, true)) $badge = '';
         $desc = trim((string) ($_POST['desc'] ?? ''));
         $status = ($_POST['status'] ?? 'terbit') === 'draft' ? 'draft' : 'terbit';
 
@@ -511,6 +543,10 @@ $categories = [
     'custom-jerseys' => $profile['cat_custom'] ?: 'Custom Jerseys',
     'accessories' => $profile['cat_accessories'] ?: 'Accessories',
 ];
+$customCategories = is_array($data['custom_categories'] ?? null) ? $data['custom_categories'] : [];
+$customBadges = is_array($data['custom_badges'] ?? null) ? $data['custom_badges'] : [];
+$categories = array_merge($categories, $customCategories);
+$badgeLabels = array_merge(['new' => 'NEW', 'sale' => 'SALE'], $customBadges);
 $adminUsers = loadUsers($usersFile, $ADMIN_PASSWORD);
 $adminLog = loadLog($logFile);
 $view = $_GET['view'] ?? 'list';
@@ -532,7 +568,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=12">
+<link rel="stylesheet" href="admin.css?v=14">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -617,6 +653,7 @@ if ($view === 'edit') {
     </nav>
     <p class="nav-section">Akun &amp; Keamanan</p>
     <nav>
+      <a href="./?view=kategori" class="<?= $view === 'kategori' ? 'is-active' : '' ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Kategori &amp; Badge</span></a>
       <a href="./?view=users" class="<?= $view === 'users' ? 'is-active' : '' ?>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>Pengguna Admin</span>
@@ -675,7 +712,7 @@ if ($view === 'edit') {
             <td><strong><?= e($p['name']) ?></strong></td>
             <td><?= rupiah($p['price']) ?></td>
             <td><?= e($categories[$p['category']] ?? $p['category']) ?></td>
-            <td><?php if ($p['badge'] === 'new'): ?><span class="badge badge-new">NEW</span><?php elseif ($p['badge'] === 'sale'): ?><span class="badge badge-sale">SALE</span><?php else: ?><span class="muted">—</span><?php endif; ?></td>
+            <td><?php if (!empty($p['badge'])): ?><span class="badge badge-<?= e($p['badge']) ?>"><?= e(strtoupper($badgeLabels[$p['badge']] ?? $p['badge'])) ?></span><?php else: ?><span class="muted">—</span><?php endif; ?></td>
             <td><?php if (($p['status'] ?? 'terbit') === 'draft'): ?><span class="badge badge-draft">DRAFT</span><?php else: ?><span class="badge badge-terbit">TERBIT</span><?php endif; ?></td>
             <td class="actions">
               <a class="btn-small btn-icon" href="./?view=edit&id=<?= (int) $p['id'] ?>" title="Edit produk" aria-label="Edit produk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></a>
@@ -725,6 +762,9 @@ if ($view === 'edit') {
             <option value=""<?= empty($p['badge']) ? ' selected' : '' ?>>Tidak ada</option>
             <option value="new"<?= ($p['badge'] ?? '') === 'new' ? ' selected' : '' ?>>NEW (New Arrivals)</option>
             <option value="sale"<?= ($p['badge'] ?? '') === 'sale' ? ' selected' : '' ?>>SALE (Sale / Outlet)</option>
+            <?php foreach ($customBadges as $slug => $label): ?>
+            <option value="<?= e($slug) ?>"<?= ($p['badge'] ?? '') === $slug ? ' selected' : '' ?>><?= e(strtoupper($label)) ?></option>
+            <?php endforeach; ?>
           </select>
         </label>
         <label>Status katalog
@@ -746,18 +786,65 @@ if ($view === 'edit') {
         </div>
       </form>
 
+
+    <?php elseif ($view === 'kategori'): ?>
+      <div class="page-head"><h2>Kategori &amp; Badge</h2></div>
+      <p class="muted">Tambah kategori dan badge sendiri. Kategori baru langsung bisa dipilih di form produk dan tampil di katalog kalau ada produknya. Badge baru langsung bisa dipilih di form produk.</p>
+      <div class="manage-grid">
+        <section class="manage-card">
+          <h3>Kategori</h3>
+          <form method="post" class="inline-form">
+            <?= csrfField() ?>
+            <input type="text" name="label" required placeholder="Nama kategori baru">
+            <button type="submit" name="action" value="add_category" class="btn-primary">+ Tambah</button>
+          </form>
+          <ul class="manage-list">
+            <?php foreach ($categories as $slug => $label): ?>
+            <li><span><?= e($label) ?></span>
+              <?php if (isset($customCategories[$slug])): ?>
+              <form method="post" onsubmit="return confirm('Hapus kategori <?= e(addslashes($label)) ?>?')">
+                <?= csrfField() ?><input type="hidden" name="slug" value="<?= e($slug) ?>">
+                <button type="submit" name="action" value="delete_category" class="btn-small btn-danger btn-icon" title="Hapus kategori" aria-label="Hapus kategori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              </form>
+              <?php else: ?><span class="muted">bawaan</span><?php endif; ?>
+            </li>
+            <?php endforeach; ?>
+          </ul>
+        </section>
+        <section class="manage-card">
+          <h3>Badge</h3>
+          <form method="post" class="inline-form">
+            <?= csrfField() ?>
+            <input type="text" name="label" required placeholder="Nama badge baru, mis. Promo">
+            <button type="submit" name="action" value="add_badge" class="btn-primary">+ Tambah</button>
+          </form>
+          <ul class="manage-list">
+            <?php foreach ($badgeLabels as $slug => $label): ?>
+            <li><span class="badge badge-<?= e($slug) ?>"><?= e(strtoupper($label)) ?></span>
+              <?php if (isset($customBadges[$slug])): ?>
+              <form method="post" onsubmit="return confirm('Hapus badge <?= e(addslashes($label)) ?>?')">
+                <?= csrfField() ?><input type="hidden" name="slug" value="<?= e($slug) ?>">
+                <button type="submit" name="action" value="delete_badge" class="btn-small btn-danger btn-icon" title="Hapus badge" aria-label="Hapus badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              </form>
+              <?php else: ?><span class="muted">bawaan</span><?php endif; ?>
+            </li>
+            <?php endforeach; ?>
+          </ul>
+        </section>
+      </div>
+
     <?php elseif ($view === 'users'): ?>
       <div class="page-head"><h2>Pengguna Admin</h2></div>
       <p class="muted">User di sini yang bisa login ke halaman admin. Password tersimpan terenkripsi (hash), tidak bisa dilihat siapa pun.</p>
-      <div class="table-wrap">
-      <table>
+      <div class="table-wrap users-table-wrap">
+      <table class="users-table">
         <thead><tr><th>Username</th><th>Dibuat</th><th>Ganti Password</th><th class="actions-head">Aksi</th></tr></thead>
         <tbody>
         <?php foreach ($adminUsers as $u): ?>
           <tr>
-            <td><strong><?= e($u['username']) ?></strong><?= $u['username'] === $currentUser ? ' <span class="muted">(kamu)</span>' : '' ?></td>
-            <td><?= e($u['created_at'] ?? '-') ?></td>
-            <td>
+            <td data-label="Username"><strong><?= e($u['username']) ?></strong><?= $u['username'] === $currentUser ? ' <span class="muted">(kamu)</span>' : '' ?></td>
+            <td data-label="Dibuat"><?= e($u['created_at'] ?? '-') ?></td>
+            <td data-label="Ganti Password">
               <form class="inline-form" method="post">
                 <?= csrfField() ?>
                 <input type="hidden" name="username" value="<?= e($u['username']) ?>">
@@ -765,7 +852,7 @@ if ($view === 'edit') {
                 <button type="submit" name="action" value="reset_user_password" class="btn-small">Ganti</button>
               </form>
             </td>
-            <td class="actions">
+            <td class="actions" data-label="Aksi">
               <?php if ($u['username'] === $currentUser): ?>
                 <span class="muted">Sedang login</span>
               <?php else: ?>
@@ -797,8 +884,8 @@ if ($view === 'edit') {
     <?php elseif ($view === 'log'): ?>
       <div class="page-head"><h2>Riwayat Login/Keluar</h2></div>
       <p class="muted">Catatan siapa login, keluar, gagal login, dan perubahan user admin. Ditampilkan 200 catatan terakhir.</p>
-      <div class="table-wrap">
-      <table>
+      <div class="table-wrap log-table-wrap">
+      <table class="log-table">
         <thead><tr><th>Waktu</th><th>User</th><th>Kejadian</th><th>IP</th></tr></thead>
         <tbody>
         <?php if (!$adminLog): ?>
@@ -806,10 +893,10 @@ if ($view === 'edit') {
         <?php endif; ?>
         <?php foreach ($adminLog as $row): ?>
           <tr>
-            <td><?= e($row['time'] ?? '-') ?></td>
-            <td><strong><?= e($row['username'] ?? '-') ?></strong></td>
-            <td><?= e($row['event'] ?? '-') ?></td>
-            <td><?= e($row['ip'] ?? '-') ?></td>
+            <td data-label="Waktu"><?= e($row['time'] ?? '-') ?></td>
+            <td data-label="User"><strong><?= e($row['username'] ?? '-') ?></strong></td>
+            <td data-label="Kejadian"><?= e($row['event'] ?? '-') ?></td>
+            <td data-label="IP"><?= e($row['ip'] ?? '-') ?></td>
           </tr>
         <?php endforeach; ?>
         </tbody>

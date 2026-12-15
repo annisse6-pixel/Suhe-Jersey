@@ -432,3 +432,30 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   td.actions .btn-icon{width:42px;height:42px;min-width:42px}
   .admin-dummy-photo{width:100%;min-height:64px}
 }
+
+/* ---- Kelola kategori & badge ---- */
+.manage-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+.manage-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow-card)}
+.manage-card h3{margin:0 0 16px;font-size:18px}
+.manage-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.manage-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+.manage-list form{margin:0}
+@media (max-width:760px){.manage-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- Pengguna Admin & Riwayat Login mobile jadi kartu, tanpa geser ---- */
+@media (max-width:760px){
+  .users-table-wrap,.log-table-wrap{overflow:visible;border:0;background:transparent;box-shadow:none}
+  .users-table,.log-table,.users-table tbody,.log-table tbody{display:block;width:100%}
+  .users-table thead,.log-table thead{display:none}
+  .users-table tr,.log-table tr{display:block;margin:0 0 12px;padding:14px;
+    border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow-card)}
+  .users-table td,.log-table td{display:flex;align-items:center;justify-content:space-between;
+    gap:14px;padding:8px 0;border:0;white-space:normal;text-align:right;overflow-wrap:anywhere}
+  .users-table td::before,.log-table td::before{content:attr(data-label);flex:none;
+    color:var(--muted);font-size:12px;font-weight:700;text-align:left}
+  .users-table td[data-label="Username"]{font-size:17px}
+  .users-table .inline-form{display:flex;flex:1;justify-content:flex-end;gap:8px;min-width:0}
+  .users-table .inline-form input{min-width:0;flex:1}
+  .users-table .actions{justify-content:space-between}
+}

@@ -77,7 +77,7 @@ require __DIR__ . '/includes/header.php';
         <a class="card-link" href="product.php?id=<?= (int) $p['id'] ?>" aria-label="Lihat detail <?= e($p['name'] ?? '') ?>">
           <span class="card">
             <?php if (!empty($p['badge'])): ?>
-            <span class="badge badge-<?= e($p['badge']) ?>"><?= $p['badge'] === 'new' ? 'NEW' : 'SALE' ?></span>
+            <span class="badge badge-<?= e($p['badge']) ?>"><?= e(strtoupper($badgeLabels[$p['badge']] ?? $p['badge'])) ?></span>
             <?php endif; ?>
             <div class="dummy-photo" role="img" aria-label="Foto produk dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
           </span>
