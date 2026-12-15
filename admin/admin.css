@@ -290,3 +290,32 @@ body.sidebar-collapsed .admin-layout{grid-template-columns:74px minmax(0,1fr)}
   .settings-card{padding:17px 18px}
   .product-form{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ---- Admin responsif mobile rapi ---- */
+html,body{overflow-x:hidden}
+img{max-width:100%}
+@media (max-width:920px){
+  .admin-sidebar{width:min(280px,86vw);max-height:calc(100dvh - 56px);overflow-y:auto}
+  .admin-main{min-width:0}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media (max-width:640px){
+  .admin-main{padding:18px 14px 44px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-head{flex-wrap:wrap;gap:12px}
+  .inline-form{flex-direction:column;align-items:stretch}
+  .inline-form input{max-width:none;width:100%}
+  .logo-setting{flex-direction:column}
+  .logo-preview{width:92px;height:92px}
+}
+@media (max-width:380px){
+  .kpi-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- Dummy foto & logo admin: tanpa file gambar ---- */
+.dummy-photo,.dummy-logo{display:grid;place-items:center;text-align:center;
+  border:1px dashed #94a3b8;border-radius:12px;background:#f8fafc;color:#64748b;
+  font-size:12px;font-weight:650;line-height:1.5;padding:12px}
+.admin-dummy-logo{min-width:150px;min-height:54px}
+.admin-dummy-photo{width:132px;min-height:72px}
+.admin-dummy-preview{width:min(240px,100%);min-height:120px}

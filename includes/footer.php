@@ -10,7 +10,7 @@ $footerCopyright = trim((string) $profile['footer_copyright']) !== ''
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="<?= e($logoUrl) ?>" alt="Logo <?= e($storeName) ?>">
+      <div class="dummy-logo footer-dummy-logo" role="img" aria-label="Logo dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
       <h2><?= e($storeName) ?></h2>
       <p><?= e($footerDesc) ?></p>
     </div>

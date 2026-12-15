@@ -30,7 +30,7 @@ if ($product) {
 <main class="page-main product-page"<?php if ($product): ?> data-current-product="<?= (int) $product['id'] ?>"<?php endif; ?>>
   <?php if (!$product): ?>
   <section class="page-hero">
-    <img src="<?= e($logoUrl) ?>" alt="Logo <?= e($storeName) ?>">
+    <div class="dummy-logo page-dummy-logo" role="img" aria-label="Logo dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
     <div>
       <p class="summary-kicker">Produk</p>
       <h1><?= e($profile['product_notfound_title']) ?></h1>
@@ -51,7 +51,7 @@ if ($product) {
       <?php if (!empty($product['badge'])): ?>
       <span class="badge badge-<?= e($product['badge']) ?>"><?= $product['badge'] === 'new' ? 'NEW' : 'SALE' ?></span>
       <?php endif; ?>
-      <img src="<?= e($product['image'] ?? '') ?>" alt="<?= e($product['name'] ?? 'Jersey') ?>">
+      <div class="dummy-photo dummy-photo-large" role="img" aria-label="Foto produk dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
     </div>
     <div class="product-detail-body">
       <p class="summary-kicker"><?= e($categoryLabels[$product['category'] ?? ''] ?? ($product['category'] ?? 'Jersey')) ?><?php if (!empty($product['badge'])): ?> · <?= $product['badge'] === 'new' ? 'New Arrivals' : 'Sale / Outlet' ?><?php endif; ?></p>
@@ -93,7 +93,7 @@ if ($product) {
             <?php if (!empty($p['badge'])): ?>
             <span class="badge badge-<?= e($p['badge']) ?>"><?= $p['badge'] === 'new' ? 'NEW' : 'SALE' ?></span>
             <?php endif; ?>
-            <img src="<?= e($p['image'] ?? '') ?>" alt="<?= e($p['name'] ?? 'Jersey') ?>" loading="lazy">
+            <div class="dummy-photo" role="img" aria-label="Foto produk dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
           </span>
           <span class="product-meta">
             <span class="product-name"><?= e($p['name'] ?? '') ?></span>

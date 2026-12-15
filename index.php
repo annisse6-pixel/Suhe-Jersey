@@ -10,7 +10,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="profile-band" aria-label="Profil singkat <?= e($storeName) ?>">
   <div class="profile-band-inner">
-    <div class="profile-logo-wrap"><img class="profile-band-logo" src="<?= e($logoUrl) ?>" alt="Logo <?= e($storeName) ?>"></div>
+    <div class="profile-logo-wrap dummy-logo" role="img" aria-label="Logo dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
     <div class="profile-band-text">
       <p class="summary-kicker"><?= e($profile['tagline']) ?></p>
       <h1><?= e($profile['hero_title']) ?></h1>

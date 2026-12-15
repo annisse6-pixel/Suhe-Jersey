@@ -202,7 +202,7 @@ $navItems = [
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($profile['meta_description']) ?>">
 <meta name="theme-color" content="#0b2e1a">
-<link rel="icon" href="<?= e($logoUrl) ?>">
+
 <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>

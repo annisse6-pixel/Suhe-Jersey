@@ -8,7 +8,7 @@ require __DIR__ . '/includes/header.php';
 <main class="page-main">
   <p class="breadcrumb"><a href="index.php">Beranda</a> / <span>About</span></p>
   <section class="page-hero">
-    <img src="<?= e($logoUrl) ?>" alt="Logo <?= e($storeName) ?>">
+    <div class="dummy-logo page-dummy-logo" role="img" aria-label="Logo dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
     <div>
       <p class="summary-kicker"><?= e($profile['about_kicker']) ?></p>
       <h1><?= e($profile['about_title']) ?></h1>

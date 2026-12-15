@@ -65,7 +65,7 @@ require __DIR__ . '/includes/header.php';
             <?php if (!empty($p['badge'])): ?>
             <span class="badge badge-<?= e($p['badge']) ?>"><?= $p['badge'] === 'new' ? 'NEW' : 'SALE' ?></span>
             <?php endif; ?>
-            <img src="<?= e($p['image'] ?? '') ?>" alt="<?= e($p['name'] ?? 'Jersey') ?>" loading="lazy">
+            <div class="dummy-photo" role="img" aria-label="Foto produk dummy"><span>Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></div>
           </span>
           <span class="product-meta">
             <span class="product-name"><?= e($p['name'] ?? '') ?></span>

@@ -530,7 +530,7 @@ if ($view === 'edit') {
 <?php if (!$loggedIn): ?>
 <main class="login-wrap">
   <form class="login-card" method="post">
-    <img src="../<?= e($adminLogo) ?>" alt="Logo <?= e($adminStoreName) ?>">
+    <span class="dummy-logo admin-dummy-logo" role="img" aria-label="Logo dummy">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
     <h1>Admin <?= e($adminStoreName) ?></h1>
     <p>Masuk buat kelola produk, nomor WA toko, dan user admin.</p>
     <?php if ($error): ?><p class="alert alert-error"><?= e($error) ?></p><?php endif; ?>
@@ -548,7 +548,7 @@ if ($view === 'edit') {
 <header class="topbar">
   <div class="topbar-left">
     <a class="topbar-brand" href="./">
-      <img src="../<?= e($adminLogo) ?>" alt="Logo <?= e($adminStoreName) ?>">
+      <span class="dummy-logo admin-dummy-logo" role="img" aria-label="Logo dummy">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
       <span><?= e($adminStoreName) ?> <em>Admin</em></span>
     </a>
     <button class="icon-btn" id="sidebarToggle" type="button" aria-label="Buka/tutup menu samping">
@@ -656,7 +656,7 @@ if ($view === 'edit') {
         <tbody>
         <?php foreach ($data['products'] as $p): ?>
           <tr>
-            <td><img class="thumb" src="../<?= e($p['image']) ?>" alt="<?= e($p['name']) ?>"></td>
+            <td><span class="dummy-photo admin-dummy-photo">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></td>
             <td><strong><?= e($p['name']) ?></strong></td>
             <td><?= rupiah($p['price']) ?></td>
             <td><?= e($categories[$p['category']] ?? $p['category']) ?></td>
@@ -707,7 +707,7 @@ if ($view === 'edit') {
         <label>Foto produk <?= $p ? '(kosongkan kalau tidak diganti)' : '' ?>
           <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp">
         </label>
-        <?php if ($p): ?><img class="form-preview" src="../<?= e($p['image']) ?>" alt="Foto <?= e($p['name']) ?>"><?php endif; ?>
+        <?php if ($p): ?><span class="dummy-photo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span><?php endif; ?>
         <div class="form-actions">
           <a class="btn-ghost" href="./">Batal</a>
           <button type="submit" name="action" value="save_product" class="btn-primary">Simpan Produk</button>
@@ -828,7 +828,7 @@ if ($view === 'edit') {
         <fieldset class="settings-group">
           <legend>Identitas &amp; Logo</legend>
           <div class="logo-setting">
-            <img class="form-preview logo-preview" src="../<?= e($adminLogo) ?>" alt="Logo sekarang">
+            <span class="dummy-logo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
             <div>
               <label>Logo toko (JPG/PNG/WebP, maks 5 MB)
                 <input type="file" name="logo" accept=".jpg,.jpeg,.png,.webp">
