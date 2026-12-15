@@ -759,3 +759,30 @@ img,svg,video{max-width:100%;height:auto}
   .filter-toggle{position:relative;z-index:90}
   .sidebar{z-index:30;top:126px;height:calc(100dvh - 126px);max-height:calc(100dvh - 126px)}
 }
+
+/* ---- Desain filter mobile baru: panel sebaris, bukan melayang ---- */
+@media (max-width:820px){
+  .layout{display:block;padding-top:14px}
+  .sidebar{display:none;position:static;transform:none;opacity:1;pointer-events:auto;
+    width:auto;height:auto;max-height:none;overflow:visible;margin:0 0 18px;
+    padding:16px;border-radius:18px;background:#0b3520;box-shadow:none}
+  .sidebar.is-open{display:block}
+  .sidebar-close,.sidebar-backdrop{display:none!important}
+  .sidebar .side-group{padding:14px 0}
+  .sidebar .side-group-first{padding-top:2px}
+  .search{padding:13px 14px;border-radius:12px}
+  .search input{font-size:16px}
+  .side-menu{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .side-item{min-height:50px;justify-content:center;text-align:center;padding:12px 10px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);
+    font-size:14px;line-height:1.35}
+  .side-item.is-active{background:var(--accent);color:#0b2e1a;border-color:var(--accent)}
+  .price-options{gap:9px}
+  .price-options label{min-height:48px;padding:11px 13px;border:1px solid var(--line);
+    border-radius:12px;background:rgba(255,255,255,.06);font-size:14.5px}
+  .price-options input{width:19px;height:19px;flex:none}
+  .side-group-last{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .side-group-last .side-link{min-height:50px;display:grid;place-items:center;text-align:center;
+    padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06)}
+  .catalog{margin-top:0}
+}
