@@ -319,3 +319,4 @@ img{max-width:100%}
 .admin-dummy-logo{min-width:150px;min-height:54px}
 .admin-dummy-photo{width:132px;min-height:72px}
 .admin-dummy-preview{width:min(240px,100%);min-height:120px}
+.dummy-field{display:grid;gap:8px;font-weight:650}

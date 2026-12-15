@@ -520,7 +520,7 @@ if ($view === 'edit') {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin <?= e($adminStoreName) ?></title>
-<link rel="icon" href="../<?= e($adminLogo) ?>">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -704,9 +704,9 @@ if ($view === 'edit') {
         <label>Deskripsi singkat
           <textarea name="desc" rows="3" placeholder="Cerita singkat jersey ini..."><?= e($p['desc'] ?? '') ?></textarea>
         </label>
-        <label>Foto produk <?= $p ? '(kosongkan kalau tidak diganti)' : '' ?>
-          <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp">
-        </label>
+        <div class="dummy-field"><span>Foto produk</span>
+          <span class="dummy-photo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
+        </div>
         <?php if ($p): ?><span class="dummy-photo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span><?php endif; ?>
         <div class="form-actions">
           <a class="btn-ghost" href="./">Batal</a>
@@ -830,15 +830,9 @@ if ($view === 'edit') {
           <div class="logo-setting">
             <span class="dummy-logo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
             <div>
-              <label>Logo toko (JPG/PNG/WebP, maks 5 MB)
-                <input type="file" name="logo" accept=".jpg,.jpeg,.png,.webp">
-                <small class="field-hint">Tampil di navbar, beranda, footer, ikon tab browser, dan admin. Kosongkan kalau tidak diganti. Logo lama tidak dihapus.</small>
-              </label>
-              <?php if (!empty($profile['logo'])): ?>
-              <label class="check-label">
-                <input type="checkbox" name="reset_logo" value="1"> Kembali ke logo bawaan
-              </label>
-              <?php endif; ?>
+              <div class="dummy-field"><span>Logo toko</span>
+                <span class="dummy-logo admin-dummy-preview">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span>
+              </div>
             </div>
           </div>
           <?php
