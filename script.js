@@ -240,6 +240,13 @@
     btn.addEventListener('click', resetFilter);
   });
   if (searchInput) searchInput.addEventListener('input', applyFilter);
+  var searchInputMobile = document.getElementById('searchInputMobile');
+  if (searchInputMobile && searchInput) {
+    searchInputMobile.addEventListener('input', function () {
+      searchInput.value = searchInputMobile.value;
+      applyFilter();
+    });
+  }
   document.querySelectorAll('input[name="price"]').forEach(function (radio) {
     radio.addEventListener('change', applyFilter);
   });

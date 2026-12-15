@@ -794,3 +794,30 @@ img,svg,video{max-width:100%;height:auto}
     font-size:15px;font-weight:800;cursor:pointer}
   .side-group-last{grid-template-columns:1fr 1fr 1.2fr}
 }
+
+/* ---- Katalog mobile ala olshop: cari + chip kategori + satu tombol filter ---- */
+.shopbar{display:none}
+@media (max-width:820px){
+  .catalog-page-head{display:none}
+  .shopbar{display:flex;gap:9px;align-items:center;position:sticky;top:56px;z-index:50;
+    margin:12px 16px 0;padding:9px;background:#0b3520;border:1px solid var(--line);border-radius:16px}
+  .shop-search{flex:1;min-width:0;display:flex;align-items:center;gap:9px;
+    padding:11px 13px;border-radius:11px;background:#fff;color:#31543c}
+  .shop-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:#0b2e1a;
+    font:inherit;font-size:16px}
+  .shop-search input::placeholder{color:#7a8b7d}
+  .shopbar .filter-toggle{display:block!important;width:auto;margin:0;padding:12px 17px;
+    border-radius:11px;background:var(--accent);border:0;color:#0b2e1a;font-weight:800}
+  .category-chips{display:flex!important;gap:8px;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;margin:12px 0 2px;padding:2px 16px 6px}
+  .category-chips::-webkit-scrollbar{display:none}
+  .category-chip{flex:none;padding:10px 16px;border:1px solid var(--line);border-radius:999px;
+    background:var(--glass);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;white-space:nowrap}
+  .category-chip.is-active{background:var(--accent);border-color:var(--accent);color:#0b2e1a}
+  .layout{padding-top:10px}
+  .sidebar .side-group-first,.sidebar .side-group:nth-child(3){display:none}
+}
+@media (max-width:820px){
+  .sidebar .side-group:nth-child(2){display:none}
+  .sidebar .side-group:nth-child(3){display:block}
+}

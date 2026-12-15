@@ -11,7 +11,18 @@ require __DIR__ . '/includes/header.php';
   <p class="breadcrumb"><a href="index.php">Beranda</a> / <span>Katalog</span></p>
 </div>
 
-<button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ Filter &amp; Kategori</button>
+<div class="shopbar">
+  <label class="shop-search">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInputMobile" placeholder="Cari jersey..." autocomplete="off">
+  </label>
+  <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="sidebar">Filter</button>
+</div>
+<nav class="category-chips" aria-label="Kategori jersey">
+  <?php foreach ($categories as [$key, $label]): ?>
+  <button type="button" class="category-chip<?= $key === 'all' ? ' is-active' : '' ?>" data-filter="<?= e($key) ?>"><?= e($label) ?></button>
+  <?php endforeach; ?>
+</nav>
 
 <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 <main class="layout" id="katalog">
@@ -56,11 +67,6 @@ require __DIR__ . '/includes/header.php';
       </div>
       <p class="result-count" id="resultCount"></p>
     </div>
-    <nav class="category-chips" aria-label="Kategori jersey">
-      <?php foreach ($categories as [$key, $label]): ?>
-      <button type="button" class="category-chip<?= $key === 'all' ? ' is-active' : '' ?>" data-filter="<?= e($key) ?>"><?= e($label) ?></button>
-      <?php endforeach; ?>
-    </nav>
     <div class="grid" id="productGrid">
       <?php foreach ($products as $p): ?>
       <article class="product" data-id="<?= (int) $p['id'] ?>"
