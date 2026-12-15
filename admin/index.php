@@ -532,7 +532,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=10">
+<link rel="stylesheet" href="admin.css?v=11">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -650,6 +650,13 @@ if ($view === 'edit') {
         $totalNew = count(array_filter($data['products'], fn($x) => ($x['badge'] ?? '') === 'new'));
         $totalSale = count(array_filter($data['products'], fn($x) => ($x['badge'] ?? '') === 'sale'));
         $totalKategori = count(array_unique(array_column($data['products'], 'category')));
+        // Daftar produk dibatasi per halaman biar ringkas, tidak memanjang.
+        $perPage = 10;
+        $totalPages = max(1, (int) ceil($totalProduk / $perPage));
+        $page = min(max(1, (int) ($_GET['page'] ?? 1)), $totalPages);
+        $pageProducts = array_slice($data['products'], ($page - 1) * $perPage, $perPage);
+        $rangeStart = $totalProduk === 0 ? 0 : (($page - 1) * $perPage) + 1;
+        $rangeEnd = min($totalProduk, $page * $perPage);
       ?>
       <div class="kpi-grid">
         <article class="kpi-card"><div><strong><?= $totalProduk ?></strong><span>Total Produk</span></div><i class="kpi-icon">▦</i></article>
@@ -662,7 +669,7 @@ if ($view === 'edit') {
       <table>
         <thead><tr><th>Foto</th><th>Nama</th><th>Harga</th><th>Kategori</th><th>Badge</th><th>Status</th><th class="actions-head">Aksi</th></tr></thead>
         <tbody>
-        <?php foreach ($data['products'] as $p): ?>
+        <?php foreach ($pageProducts as $p): ?>
           <tr>
             <td><span class="dummy-photo admin-dummy-photo">Foto bisa dimasukkan admin, sekarang hanya sebagai dummy</span></td>
             <td><strong><?= e($p['name']) ?></strong></td>
@@ -683,6 +690,16 @@ if ($view === 'edit') {
         </tbody>
       </table>
       </div>
+      <nav class="admin-pagination" aria-label="Halaman daftar produk">
+        <span class="muted">Menampilkan <?= $rangeStart ?>-<?= $rangeEnd ?> dari <?= $totalProduk ?> produk</span>
+        <span class="admin-page-btns">
+          <a class="btn-small<?= $page <= 1 ? ' is-disabled' : '' ?>" href="./?page=<?= max(1, $page - 1) ?>" aria-label="Halaman sebelumnya">‹ Sebelumnya</a>
+          <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+          <a class="btn-small<?= $i === $page ? ' is-active' : '' ?>" href="./?page=<?= $i ?>"<?= $i === $page ? ' aria-current="page"' : '' ?>><?= $i ?></a>
+          <?php endfor; ?>
+          <a class="btn-small<?= $page >= $totalPages ? ' is-disabled' : '' ?>" href="./?page=<?= min($totalPages, $page + 1) ?>" aria-label="Halaman berikutnya">Berikutnya ›</a>
+        </span>
+      </nav>
 
     <?php elseif ($view === 'add' || $view === 'edit'): $p = $editProduct; ?>
       <div class="page-head"><h2><?= $p ? 'Edit Produk' : 'Tambah Produk' ?></h2></div>
