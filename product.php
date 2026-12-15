@@ -30,7 +30,7 @@ if ($product) {
 <main class="page-main product-page"<?php if ($product): ?> data-current-product="<?= (int) $product['id'] ?>"<?php endif; ?>>
   <?php if (!$product): ?>
   <section class="page-hero">
-    <img src="<?= e($logoUrl) ?>" alt="Logo <?= e($storeName) ?>">
+    <div class="dummy-logo page-dummy-logo" role="img" aria-label="Logo"><span>Logo</span></div>
     <div>
       <p class="summary-kicker">Produk</p>
       <h1><?= e($profile['product_notfound_title']) ?></h1>

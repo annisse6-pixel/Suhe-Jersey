@@ -202,7 +202,6 @@ $navItems = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="<?= e($logoUrl) ?>">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($profile['meta_description']) ?>">
 <meta name="theme-color" content="#0b2e1a">

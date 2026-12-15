@@ -533,13 +533,12 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css?v=8">
-<link rel="icon" href="../<?= e($adminLogo) ?>">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
 <main class="login-wrap">
   <form class="login-card" method="post">
-    <img src="../<?= e($adminLogo) ?>" alt="Logo <?= e($adminStoreName) ?>">
+    <span class="dummy-logo admin-dummy-logo" role="img" aria-label="Logo">Logo</span>
     <h1>Admin <?= e($adminStoreName) ?></h1>
     <p>Masuk buat kelola produk, nomor WA toko, dan user admin.</p>
     <?php if ($error): ?><p class="alert alert-error"><?= e($error) ?></p><?php endif; ?>
@@ -557,7 +556,7 @@ if ($view === 'edit') {
 <header class="topbar">
   <div class="topbar-left">
     <a class="topbar-brand" href="./">
-      <img src="../<?= e($adminLogo) ?>" alt="Logo <?= e($adminStoreName) ?>">
+      <span class="dummy-logo admin-dummy-logo" role="img" aria-label="Logo">Logo</span>
       <span><?= e($adminStoreName) ?> <em>Admin</em></span>
     </a>
     <button class="icon-btn" id="sidebarToggle" type="button" aria-label="Buka/tutup menu samping">
@@ -844,7 +843,7 @@ if ($view === 'edit') {
         <fieldset class="settings-group">
           <legend>Identitas &amp; Logo</legend>
           <div class="logo-setting">
-            <img class="form-preview logo-preview" src="../<?= e($adminLogo) ?>" alt="Logo sekarang">
+            <span class="dummy-logo admin-dummy-preview">Logo</span>
             <div>
               <label>Logo toko (JPG/PNG/WebP, maks 5 MB)
                 <input type="file" name="logo" accept=".jpg,.jpeg,.png,.webp">
