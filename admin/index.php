@@ -25,8 +25,8 @@ function loadData($file) {
     return $data;
 }
 function saveData($file, $data) {
-    if (!is_dir(dirname($file))) mkdir(dirname($file), 0777, true);
-    file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    if (!is_dir(dirname($file))) @mkdir(dirname($file), 0777, true);
+    @file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
 }
 function loadUsers($file, $seedPassword) {
     if (is_file($file)) {
@@ -42,8 +42,8 @@ function loadUsers($file, $seedPassword) {
     return $users;
 }
 function saveUsers($file, $users) {
-    if (!is_dir(dirname($file))) mkdir(dirname($file), 0777, true);
-    file_put_contents($file, json_encode(array_values($users), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    if (!is_dir(dirname($file))) @mkdir(dirname($file), 0777, true);
+    @file_put_contents($file, json_encode(array_values($users), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
 }
 function loadLog($file) {
     if (is_file($file)) {
@@ -61,8 +61,8 @@ function addLog($file, $username, $event) {
         'ip' => $_SERVER['REMOTE_ADDR'] ?? '-',
     ]);
     $log = array_slice($log, 0, 200);
-    if (!is_dir(dirname($file))) mkdir(dirname($file), 0777, true);
-    file_put_contents($file, json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    if (!is_dir(dirname($file))) @mkdir(dirname($file), 0777, true);
+    @file_put_contents($file, json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
 }
 function e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
 function rupiah($n) { return 'Rp ' . number_format((int) $n, 0, ',', '.'); }
@@ -75,12 +75,24 @@ function checkCsrf() {
     }
 }
 
-$loggedIn = !empty($_SESSION['suhe_admin']);
+// Login juga disimpan di cookie bertanda tangan, supaya tetap masuk di Vercel
+// (session file di serverless tidak selalu ketemu instance yang sama).
+function authCookieValue($username, $secret) {
+    return $username . '.' . hash_hmac('sha256', $username, $secret);
+}
+$cookieUser = '';
+if (!empty($_COOKIE['suhe_admin_auth'])) {
+    $parts = explode('.', (string) $_COOKIE['suhe_admin_auth'], 2);
+    if (count($parts) === 2 && hash_equals(authCookieValue($parts[0], $ADMIN_PASSWORD), (string) $_COOKIE['suhe_admin_auth'])) {
+        $cookieUser = $parts[0];
+    }
+}
+$loggedIn = !empty($_SESSION['suhe_admin']) || $cookieUser !== '';
 $error = '';
 $notice = $_SESSION['notice'] ?? '';
 unset($_SESSION['notice']);
 
-$currentUser = $_SESSION['suhe_user'] ?? 'admin';
+$currentUser = $_SESSION['suhe_user'] ?? ($cookieUser !== '' ? $cookieUser : 'admin');
 
 // ---- Login / logout ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login') {
@@ -93,6 +105,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
     if ($found && password_verify($password, $found['password_hash'] ?? '')) {
         $_SESSION['suhe_admin'] = true;
         $_SESSION['suhe_user'] = $username;
+        setcookie('suhe_admin_auth', authCookieValue($username, $ADMIN_PASSWORD), [
+            'expires' => time() + 60 * 60 * 24 * 7,
+            'path' => '/',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
         addLog($logFile, $username, 'Login berhasil');
         header('Location: ./');
         exit;
@@ -102,6 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
 }
 if (($_GET['action'] ?? '') === 'logout') {
     if (!empty($_SESSION['suhe_user'])) addLog($logFile, $_SESSION['suhe_user'], 'Keluar');
+    setcookie('suhe_admin_auth', '', ['expires' => time() - 3600, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
     session_destroy();
     header('Location: ./');
     exit;
@@ -302,7 +321,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         || $_FILES['logo']['size'] > 5 * 1024 * 1024) {
                         $_SESSION['notice'] = 'Logo harus JPG/PNG/WebP dan maksimal 5 MB. Pengaturan lain di bagian ini tetap disimpan.';
                     } else {
-                        if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+                        if (!is_dir($uploadDir)) @mkdir($uploadDir, 0777, true);
                         $filename = 'logo-' . time() . '-' . bin2hex(random_bytes(3)) . '.' . $ext;
                         if (move_uploaded_file($_FILES['logo']['tmp_name'], $uploadDir . '/' . $filename)) {
                             $profileInput['logo'] = 'uploads/' . $filename;
@@ -358,7 +377,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: ./?view=' . ($id ? 'edit&id=' . $id : 'add'));
                 exit;
             }
-            if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+            if (!is_dir($uploadDir)) @mkdir($uploadDir, 0777, true);
             $filename = 'produk-' . time() . '-' . bin2hex(random_bytes(3)) . '.' . $ext;
             if (move_uploaded_file($_FILES['photo']['tmp_name'], $uploadDir . '/' . $filename)) {
                 $image = 'uploads/' . $filename;
