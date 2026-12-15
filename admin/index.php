@@ -532,7 +532,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=11">
+<link rel="stylesheet" href="admin.css?v=12">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -665,8 +665,8 @@ if ($view === 'edit') {
         <article class="kpi-card"><div><strong><?= $totalKategori ?></strong><span>Kategori Terisi</span></div><i class="kpi-icon">☰</i></article>
       </div>
       <p class="muted"><?= $totalProduk ?> produk tampil di toko. Nomor WA toko saat ini: <strong>+<?= e($data['wa']) ?></strong></p>
-      <div class="table-wrap">
-      <table>
+      <div class="table-wrap product-table-wrap">
+      <table class="product-table">
         <thead><tr><th>Foto</th><th>Nama</th><th>Harga</th><th>Kategori</th><th>Badge</th><th>Status</th><th class="actions-head">Aksi</th></tr></thead>
         <tbody>
         <?php foreach ($pageProducts as $p): ?>

@@ -409,3 +409,26 @@ td.actions .btn-icon svg{width:18px;height:18px;display:block}
   .admin-pagination{justify-content:center;text-align:center}
   .admin-page-btns{justify-content:center}
 }
+
+/* ---- Produk admin mobile: kartu rapi, edit/hapus langsung terlihat ---- */
+@media (max-width:760px){
+  .product-table-wrap{overflow:visible;background:transparent;border:0;box-shadow:none}
+  .product-table{min-width:0;width:100%}
+  .product-table thead{display:none}
+  .product-table tbody{display:grid;gap:12px}
+  .product-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;
+    box-shadow:var(--shadow-card)}
+  .product-table tbody td{display:block;padding:0;border:0;min-width:0}
+  .product-table tbody td:nth-child(1){grid-column:1/-1}
+  .product-table tbody td:nth-child(2){grid-column:1;font-size:16px}
+  .product-table tbody td:nth-child(3){grid-column:1;color:var(--muted);font-weight:700}
+  .product-table tbody td:nth-child(4){grid-column:1;color:var(--muted);font-size:13px}
+  .product-table tbody td:nth-child(5),.product-table tbody td:nth-child(6){display:inline-flex}
+  .product-table tbody td:nth-child(5){grid-column:1}
+  .product-table tbody td:nth-child(6){grid-column:1;margin-top:-4px}
+  .product-table tbody td.actions{grid-column:2;grid-row:2/span 5;align-self:start;justify-self:end;
+    display:flex;flex-direction:column;gap:8px}
+  td.actions .btn-icon{width:42px;height:42px;min-width:42px}
+  .admin-dummy-photo{width:100%;min-height:64px}
+}

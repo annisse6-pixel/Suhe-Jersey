@@ -111,7 +111,8 @@
     return list;
   }
   /* pagination-helpers:end */
-  var PAGE_SIZE = 12;
+  // Panjang katalog menyesuaikan tampilan: mobile lebih ringkas.
+  var PAGE_SIZE = window.innerWidth <= 820 ? 10 : 12;
   var currentPage = 1;
   var filteredCards = [];
   var searchInput = document.getElementById('searchInput');
