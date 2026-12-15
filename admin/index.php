@@ -607,7 +607,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=22">
+<link rel="stylesheet" href="admin.css?v=23">
 </head>
 <body>
 <?php if (!$loggedIn): ?>
@@ -903,7 +903,7 @@ if ($view === 'edit') {
         </form>
       </div>
 
-      <h3 class="user-list-title">User yang Bisa Login</h3>
+      <h3 class="user-list-title">User yang Sedang Login</h3>
       <div class="user-list">
         <?php foreach ($adminUsers as $u): ?>
         <div class="user-row">
