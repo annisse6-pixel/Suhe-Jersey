@@ -329,3 +329,62 @@ td.actions .btn-small{display:inline-flex;align-items:center;justify-content:cen
 .actions-head{text-align:left}
 .badge-draft{background:#fef3c7;color:#92400e}
 .badge-terbit{background:#dcfce7;color:#166534}
+
+/* ---- Sinkron mobile admin: topbar, drawer, konten sejajar ---- */
+.login-card .admin-dummy-logo{width:120px;min-height:64px;margin:0 auto 16px}
+.topbar-brand .admin-dummy-logo{min-width:0;width:auto;min-height:0;padding:7px 12px;
+  border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px}
+@media (max-width:920px){
+  .admin-layout,body.sidebar-collapsed .admin-layout{display:block;min-height:calc(100dvh - 56px)}
+  .admin-sidebar,body.sidebar-collapsed .admin-sidebar{position:fixed;left:0;top:56px;z-index:80;
+    width:min(300px,86vw);height:calc(100dvh - 56px);padding:20px 16px 24px;
+    transform:translateX(-105%);transition:transform .28s ease;box-shadow:24px 0 50px rgba(15,23,42,.18)}
+  .admin-sidebar.is-open{transform:none}
+  body.sidebar-collapsed .admin-sidebar nav a{justify-content:flex-start;padding:10px 12px}
+  body.sidebar-collapsed .admin-sidebar nav a span,body.sidebar-collapsed .nav-section,
+  body.sidebar-collapsed .sidebar-card{display:block}
+  body.sidebar-collapsed .admin-sidebar .nav-accordion-toggle{justify-content:flex-start;padding:10px 12px}
+  body.sidebar-collapsed .admin-sidebar .nav-accordion-toggle span,
+  body.sidebar-collapsed .admin-sidebar .nav-chevron{display:block}
+  body.sidebar-collapsed .nav-submenu{display:grid}
+  .admin-main{width:100%;max-width:none;margin:0;padding:22px 16px 48px}
+  .topbar{height:56px;padding:0 12px;gap:10px}
+  .topbar-left,.topbar-right{gap:9px}
+  .topbar-brand{gap:8px;font-size:14px}
+  .topbar-search,.user-meta{display:none}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:680px}
+}
+@media (max-width:640px){
+  .login-wrap{padding:16px;align-items:center}
+  .login-card{padding:28px 22px;border-radius:16px}
+  .login-card h1{font-size:23px}
+  .topbar-brand>span:last-child{display:none}
+  .topbar-store{display:none}
+  .icon-btn{width:38px;height:38px}
+  .user-avatar{width:36px;height:36px}
+  .admin-main{padding:18px 14px 42px}
+  .page-head{align-items:flex-start}
+  .page-head h2{font-size:23px}
+  .page-head .btn-primary{width:100%;justify-content:center}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px}
+  .kpi-card{padding:16px 14px;align-items:flex-start}
+  .kpi-card strong{font-size:24px}
+  .kpi-icon{width:36px;height:36px;font-size:14px}
+  .product-form,.settings-form{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:16px}
+  .settings-group{grid-template-columns:minmax(0,1fr);padding:16px}
+  .settings-index{grid-template-columns:minmax(0,1fr)}
+  .form-actions{flex-direction:column-reverse;gap:10px}
+  .form-actions .btn-primary,.form-actions .btn-ghost{width:100%;justify-content:center}
+  th,td{padding:12px 13px}
+  td.actions{gap:7px}
+  td.actions .btn-small{min-width:66px;height:36px;padding:0 13px}
+  .admin-dummy-photo{width:118px;min-height:64px}
+  .inline-form{flex-direction:column;align-items:stretch}
+  .inline-form input{max-width:none;width:100%}
+  .logo-setting{flex-direction:column}
+}
+@media (max-width:380px){
+  .kpi-grid{grid-template-columns:minmax(0,1fr)}
+  .admin-main{padding-inline:12px}
+}

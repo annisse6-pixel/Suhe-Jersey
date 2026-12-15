@@ -473,7 +473,7 @@ $profileDefaults = [
     'size_guide_title' => 'SIZE GUIDE',
     'size_guide_intro' => 'Panduan ukuran umum jersey (cm). Ukur lebar dada dan panjang badan, lalu cocokkan ke tabel ini.',
     'size_guide_header' => 'Ukuran | Lebar Dada | Panjang',
-    'size_guide_rows' => "S | 48 | 68\\nM | 51 | 70\\nL | 54 | 72\\nXL | 57 | 74",
+    'size_guide_rows' => "S | 48 | 68\nM | 51 | 70\nL | 54 | 72\nXL | 57 | 74",
     'size_guide_note' => 'Di antara dua ukuran? Ambil yang lebih besar biar tetap nyaman gerak.',
     'footer_desc' => '',
     'footer_quick_heading' => 'Tautan Cepat',
@@ -532,7 +532,7 @@ if ($view === 'edit') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=8">
+<link rel="stylesheet" href="admin.css?v=9">
 </head>
 <body>
 <?php if (!$loggedIn): ?>

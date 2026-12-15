@@ -126,7 +126,7 @@ $waGreetingLink = 'https://wa.me/' . $wa . '?text=' . rawurlencode($profile['wa_
 // Panduan ukuran dari admin: satu baris per ukuran, kolom pisah tanda |.
 $sizeGuideHeader = array_map('trim', explode('|', (string) $profile['size_guide_header']));
 $sizeGuideRows = [];
-foreach (preg_split('/\r?\n/', (string) $profile['size_guide_rows']) as $line) {
+foreach (preg_split('/\r?\n/', str_replace('\\n', "\n", (string) $profile['size_guide_rows'])) as $line) {
     $cols = array_map('trim', explode('|', trim($line)));
     if (count($cols) >= 2 && $cols[0] !== '') $sizeGuideRows[] = $cols;
 }
