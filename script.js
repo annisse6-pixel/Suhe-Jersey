@@ -370,3 +370,153 @@
   applyFilter();
   updatePrices();
 })();
+
+/* Hero barisan jersey Suhe (gaya Fellgate): geser/panah/tick/klik belakang */
+(function () {
+  var root = document.querySelector('.fl');
+  if (!root) return;
+  root.classList.add('is-live');
+  var stage = root.querySelector('.fl-stage');
+  var figs = [].slice.call(root.querySelectorAll('.fl-fig'));
+  var shots = [].slice.call(root.querySelectorAll('.fl-shot'));
+  var N = figs.length;
+  var LOOKS = [
+    { name: 'JERSEY 01', price: 'Rp150.000' }, { name: 'JERSEY 02', price: 'Rp165.000' },
+    { name: 'JERSEY 03', price: 'Rp150.000' }, { name: 'JERSEY 04', price: 'Rp175.000' },
+    { name: 'JERSEY 05', price: 'Rp150.000' }
+  ];
+  var DX = [-.34, 0, .35, .61, .8, .95, 1.06];
+  var SC = [1.42, 1, .75, .57, .44, .34, .27];
+  var BL = [17.4, 0, 2.9, 5.2, 7.5, 10.4, 12.7];
+  function lerpAt(a, q) { var i = Math.max(0, Math.min(5, Math.floor(q) + 1)); return a[i] + (a[i + 1] - a[i]) * (q - (i - 1)); }
+  function mod(a, n) { return ((a % n) + n) % n; }
+  var p = 0, target = 0, W = 1, H = 1, raf = 0, current = -1, dragging = false, stacked = false;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticks = root.querySelector('#flTicks'), fav = [], ukuran = 'M';
+  LOOKS.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.className = 'fl-tick'; b.setAttribute('aria-label', 'Tampilkan jersey ' + (i + 1));
+    b.addEventListener('click', function () { goTo(i); });
+    ticks.appendChild(b);
+  });
+  function geo() {
+    var r = stage.getBoundingClientRect(); W = r.width; H = r.height;
+    stacked = getComputedStyle(root.querySelector('.fl-side')).display === 'none';
+  }
+  function place() {
+    var base = H * (stacked ? .75 : .72), feet = H * .935;
+    var horizon = feet - base * .58, x0 = W * (stacked ? .34 : .43);
+    figs.forEach(function (el, i) {
+      var q = mod(i - p, N), dx, s, b, o, z;
+      if (q > 4) {
+        var u = q - 4;
+        if (u < .5) { var a = u * 2; dx = DX[5] + (DX[6] - DX[5]) * a; s = SC[5] + (SC[6] - SC[5]) * a; b = BL[5] + (BL[6] - BL[5]) * a; o = 1 - a; z = 5; }
+        else { var c = (u - .5) * 2; dx = DX[0] + (DX[1] - DX[0]) * c; s = SC[0] + (SC[1] - SC[0]) * c; b = BL[0] + (BL[1] - BL[0]) * c; o = c; z = 200; }
+      } else { dx = lerpAt(DX, q); s = lerpAt(SC, q); b = lerpAt(BL, q); o = 1; z = 100 - Math.round(q * 10); }
+      var fh = base, fw = fh * .75, cx = x0 + dx * base;
+      var bottom = horizon + (feet - horizon) * s;
+      el.style.width = fw + 'px'; el.style.height = fh + 'px';
+      el.style.transform = 'translate3d(' + (cx - fw * s / 2) + 'px,' + (bottom - fh * s) + 'px,0) scale(' + s + ')';
+      var blur = b * base / 1000;
+      el.style.filter = blur > .15 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+      el.style.opacity = o.toFixed(3); el.style.zIndex = z;
+      if (Math.round(q) % N === 0) el.removeAttribute('data-back'); else el.setAttribute('data-back', '');
+    });
+    var idx = mod(Math.round(p), N);
+    if (idx !== current) setLook(idx);
+  }
+  function setLook(i) {
+    current = i;
+    root.querySelector('#flCount').textContent = ('0' + (i + 1)).slice(-2);
+    [].forEach.call(ticks.children, function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    shots.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+    root.querySelector('#flFav').setAttribute('aria-pressed', fav[i] ? 'true' : 'false');
+    var info = root.querySelector('#flInfo');
+    function fill() {
+      root.querySelector('#flName').textContent = LOOKS[i].name;
+      root.querySelector('#flPrice').textContent = LOOKS[i].price;
+      info.classList.remove('is-out');
+    }
+    if (reduce) fill(); else { info.classList.add('is-out'); setTimeout(fill, 190); }
+    root.querySelector('#flLive').textContent = LOOKS[i].name + ', ' + LOOKS[i].price;
+  }
+  var last = 0;
+  function tick(now) {
+    raf = 0;
+    if (!dragging) {
+      var d = target - p, dt = last ? Math.min(64, now - last) : 16.7;
+      if (reduce || Math.abs(d) < .0015) p = target; else p += d * (1 - Math.pow(.89, dt / 16.7));
+    }
+    last = now; place();
+    if (!dragging && p !== target) raf = requestAnimationFrame(tick); else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  function touched() { root.querySelector('#flHint').classList.add('is-off'); }
+  function go(dir) { target = Math.round(target) + dir; touched(); kick(); }
+  function goTo(i) {
+    var cur = mod(Math.round(target), N), fwd = mod(i - cur, N);
+    target = Math.round(target) + (fwd <= N / 2 ? fwd : fwd - N); touched(); kick();
+  }
+  var sx = 0, sp = 0, moved = 0, pid = null;
+  function unit() { return .35 * H * .72; }
+  stage.addEventListener('pointerdown', function (e) { if (!e.button) { pid = e.pointerId; sx = e.clientX; sp = p; moved = 0; } });
+  stage.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
+    var dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+    if (!dragging && Math.abs(dx) > 6) { dragging = true; stage.classList.add('is-dragging'); touched(); sp = p; sx = e.clientX; dx = 0; }
+    if (dragging) { p = sp - dx / unit(); kick(); }
+  });
+  function release(e, tap) {
+    pid = null;
+    if (dragging) { dragging = false; stage.classList.remove('is-dragging'); target = Math.round(p); kick(); }
+    else if (tap && moved < 6) {
+      var f = e.target.closest && e.target.closest('.fl-fig[data-back]');
+      if (f) goTo(+f.getAttribute('data-i'));
+    }
+  }
+  stage.addEventListener('pointerup', function (e) { if (e.pointerId === pid) release(e, true); });
+  stage.addEventListener('pointercancel', function (e) { if (e.pointerId === pid) release(e, false); });
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+  });
+  root.querySelectorAll('.fl-arrow').forEach(function (b) {
+    b.addEventListener('click', function () { go(+b.getAttribute('data-dir')); });
+  });
+  root.querySelector('#flFav').addEventListener('click', function (e) {
+    e.stopPropagation(); fav[current] = !fav[current];
+    this.setAttribute('aria-pressed', fav[current] ? 'true' : 'false');
+  });
+  var qv = root.querySelector('#flQv');
+  function waLink() {
+    var wa = (document.querySelector('a[href*="wa.me/"]') || {}).href || '#';
+    var nomor = (wa.match(/wa\.me\/(\d+)/) || [])[1] || '';
+    return 'https://wa.me/' + nomor + '?text=' + encodeURIComponent(
+      'Halo Suhe Jersey, apa ada jersey ' + LOOKS[current].name + ' untuk ukuran ' + ukuran + '?');
+  }
+  function openQv() {
+    root.querySelector('#flQShot').src = shots[current].src;
+    root.querySelector('#flQLook').textContent = 'Look 0' + (current + 1) + ' / 05';
+    root.querySelector('#flQName').textContent = LOOKS[current].name;
+    root.querySelector('#flQPrice').textContent = LOOKS[current].price;
+    root.querySelector('#flQBuy').href = waLink();
+    if (!qv.open) qv.showModal();
+  }
+  root.querySelector('#flQuick').addEventListener('click', openQv);
+  root.querySelector('#flTile').addEventListener('click', function (e) {
+    if (!e.target.closest('.fl-fav')) openQv();
+  });
+  root.querySelector('#flClose').addEventListener('click', function () { qv.close(); });
+  qv.addEventListener('click', function (e) { if (e.target === qv) qv.close(); });
+  root.querySelectorAll('.fl-size').forEach(function (b) {
+    b.addEventListener('click', function () {
+      ukuran = b.getAttribute('data-u');
+      root.querySelectorAll('.fl-size').forEach(function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      root.querySelector('#flQBuy').href = waLink();
+    });
+  });
+  function layout() { geo(); place(); }
+  addEventListener('resize', layout); addEventListener('load', layout); layout();
+})();

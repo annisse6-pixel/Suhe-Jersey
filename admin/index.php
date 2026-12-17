@@ -306,7 +306,12 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             unset($u);
             if ($done) {
                 saveUsers($usersFile, $users);
-                if ($old === $currentUser) $_SESSION['suhe_user'] = $username;
+                if ($old === $currentUser) {
+                    $_SESSION['suhe_user'] = $username;
+                    setcookie('suhe_admin_auth', authCookieValue($username, $ADMIN_PASSWORD), [
+                        'expires' => time() + 7 * 24 * 3600, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax',
+                    ]);
+                }
                 addLog($logFile, $currentUser, 'Ubah user: ' . $old . ' menjadi ' . $username);
                 $_SESSION['notice'] = 'User "' . $username . '" tersimpan.';
             } else {
@@ -891,15 +896,15 @@ if ($view === 'edit') {
 
         <form class="user-card" method="post">
           <?= csrfField() ?>
-          <input type="hidden" name="username" value="<?= e($currentUser) ?>">
+          <input type="hidden" name="old_username" value="<?= e($currentUser) ?>">
           <h3>Ganti Password</h3>
-          <label>Username kamu
-            <input type="text" value="<?= e($currentUser) ?>" disabled>
+          <label>Username kamu (bisa diganti)
+            <input type="text" name="username" value="<?= e($currentUser) ?>" required pattern="[a-z0-9_.-]{3,30}">
           </label>
           <label>Password baru (minimal 6 karakter)
-            <input type="password" name="new_password" required minlength="6" autocomplete="new-password" placeholder="Password baru">
+            <input type="password" name="new_password" minlength="6" autocomplete="new-password" placeholder="Kosongkan kalau tidak diganti">
           </label>
-          <button type="submit" name="action" value="reset_user_password" class="btn-primary">Ganti Password</button>
+          <button type="submit" name="action" value="update_user" class="btn-primary">Simpan</button>
         </form>
       </div>
 
