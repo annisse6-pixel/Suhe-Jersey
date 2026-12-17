@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fellgate — Fall–Winter 26 Outerwear</title>
+<meta name="theme-color" content="#e4e9ed">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Martian+Mono:wght@300..600&display=swap">
+<style>
+body{margin:0;background:#e4e9ed}
+.page-foot{height:40vh;display:grid;place-items:center;font:14px "Archivo",Arial,sans-serif;color:#4f5762;background:#e4e9ed}
+.fl,.fl *,.fl *::before,.fl *::after{box-sizing:border-box}
+.fl{
+  --ink:#14171c; --muted:#4f5762; --hair:rgba(20,23,28,.12); --panel:rgba(249,250,251,.8); --tile:#e6ebef; --fav:#e0322b;
+  --sans:"Archivo",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace;
+  --m:4.2cqw; --nh:max(8.5cqh,58px); --cw:clamp(272px,22cqw,340px);
+  --top:calc(var(--nh) + 3.4cqh); --foot:5cqh;
+  position:relative; isolation:isolate; height:max(100svh,620px); overflow:hidden; container-type:size;
+  color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 90% at 50% 42%, #eef2f5 0%, #e4e9ed 46%, #d5dce2 100%);
+}
+.fl button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;text-align:inherit}
+.fl a{color:inherit;text-decoration:none}
+.fl :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fl .fl-stage:focus-visible,.fl .fl-fav:focus-visible{outline-offset:-4px}
+.fl::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;z-index:400;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.fl-label{font:400 10px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.fl .fl-dark{background:var(--ink);color:#fff;transition:background .18s}
+@media (hover:hover){ .fl .fl-dark:hover{background:#000} }
+.fl-stage{position:absolute;inset:0;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.fl-stage.is-dragging{cursor:grabbing}
+.fl-stage::before{content:"";position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(213,220,226,0) 0%,rgba(205,213,220,.55) 100%)}
+.fl-fig{position:absolute;left:43%;bottom:6.5%;height:77.5%;aspect-ratio:551/1317;transform:translateX(-50%)}
+.fl-fig + .fl-fig{display:none}
+.fl.is-live .fl-fig{display:block;left:0;top:0;bottom:auto;aspect-ratio:auto;transform-origin:0 0;will-change:transform,filter,opacity;opacity:0}
+.fl-fig img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.fl-fig::before{content:"";position:absolute;left:-6%;right:-6%;bottom:-1.6%;height:4.2%;z-index:-1;
+  background:radial-gradient(closest-side,rgba(38,44,56,.42),rgba(38,44,56,0))}
+.fl-fig[data-back]{cursor:pointer}
+.fl-nav{position:absolute;z-index:500;left:var(--m);right:var(--m);top:0;height:var(--nh);
+  display:grid;grid-template-columns:var(--cw) 1fr auto;align-items:center;column-gap:calc(var(--m) * .6);border-bottom:1px solid var(--hair)}
+.fl-brand{display:flex;align-items:center;gap:10px;padding:12px 0;justify-self:start;font:600 17px/1 var(--sans);font-stretch:125%;letter-spacing:.14em;text-transform:uppercase}
+.fl-links{display:flex;gap:clamp(18px,2.3cqw,34px);font:400 13px/1 var(--sans)}
+.fl-links a{display:flex;align-items:baseline;gap:7px;padding:8px 0;white-space:nowrap}
+.fl-links span{font:400 9px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.fl-links a[aria-current="page"]{font-weight:600}
+.fl-links a[aria-current="page"]::after{content:"";width:5px;height:5px;background:var(--ink);align-self:center}
+.fl-tools{display:flex;align-items:center;gap:22px}
+.fl-tools a{padding:8px 0}
+.fl-brand,.fl-links a,.fl-tools a{transition:opacity .18s ease}
+@media (hover:hover){ .fl-brand:hover,.fl-links a:hover,.fl-tools a:hover{opacity:.62} }
+.fl-locale{color:var(--muted)}
+.fl-cart{display:flex;align-items:center;gap:8px}
+.fl-cart b{min-width:22px;height:22px;padding:0 5px;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:500;letter-spacing:0}
+.fl-col{position:absolute;z-index:500;left:var(--m);top:var(--top);bottom:var(--foot);width:var(--cw);display:flex;flex-direction:column;pointer-events:none}
+.fl-col::before{content:"";flex:2 1 0;order:2}
+.fl-col::after{content:"";flex:1 1 0;order:4}
+.fl-eyebrow{order:0}.fl-h1{order:1}.fl-card{order:3}
+.fl-col > *{pointer-events:auto}
+.fl-eyebrow{margin:0;color:var(--muted)}
+.fl-h1{margin:1.4cqh 0 3cqh;width:max-content;white-space:nowrap;font-weight:500;font-stretch:118%;letter-spacing:-.03em;line-height:1.02;font-size:calc(var(--cw) * .142)}
+.fl-side{position:absolute;z-index:500;right:var(--m);top:var(--top);width:var(--cw)}
+.fl-side p{margin:0}
+.fl-side .fl-label{color:var(--muted)}
+.fl-sub{margin-top:1.5cqh !important;font:400 clamp(13.5px,1.75cqh,16px)/1.5 var(--sans)}
+.fl-card{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;padding:10px;
+  background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fl-tile{position:relative;flex:0 1 calc(var(--cw) * 1.12);min-height:110px;background:var(--tile);overflow:hidden;cursor:pointer}
+.fl-shot{position:absolute;left:9%;top:7%;width:82%;height:86%;object-fit:contain;opacity:0;transition:opacity .35s ease,transform .5s ease;filter:drop-shadow(0 10px 10px rgba(20,23,28,.14))}
+.fl-shot.is-on{opacity:1}
+@media (hover:hover){ .fl-tile:hover .fl-shot{transform:scale(1.035)} }
+.fl .fl-fav{position:absolute;right:3px;top:3px;width:38px;height:38px;display:grid;place-items:center}
+.fl-fav svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s ease,transform .2s ease}
+@media (hover:hover){ .fl-fav:hover svg{transform:scale(1.12)} }
+.fl-fav[aria-pressed="true"] svg{fill:var(--fav);stroke:var(--fav)}
+.fl-info{flex:none;padding:13px 4px 0;transition:opacity .2s ease}
+.fl-info.is-out{opacity:0}
+.fl-name{display:block;font:600 18px/1.15 var(--sans);font-stretch:108%;letter-spacing:-.01em}
+.fl-price{display:block;margin-top:7px;font:400 14px/1 var(--mono);letter-spacing:.02em}
+.fl-actions{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.fl .fl-quick,.fl .fl-buy,.fl .fl-qbuy{text-align:center;font:500 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.fl .fl-quick,.fl .fl-buy{height:38px}
+.fl .fl-line{border:1px solid var(--ink);transition:background .18s,color .18s}
+@media (hover:hover){ .fl .fl-line:hover{background:var(--ink);color:#fff} }
+.fl-ctrl{position:absolute;z-index:500;right:var(--m);bottom:var(--foot);display:flex;align-items:center;gap:18px}
+.fl-hint{color:var(--muted);transition:opacity .4s ease}
+.fl-hint.is-off{opacity:0}
+.fl-count{white-space:nowrap}
+.fl-count b{font-weight:500;font-size:14px}
+.fl-ticks{display:flex;gap:4px}
+.fl .fl-tick{width:26px;height:28px;display:grid;place-items:center}
+.fl-tick::after{content:"";width:100%;height:1px;background:var(--ink);opacity:.55;transition:opacity .3s}
+@media (hover:hover){ .fl-tick:hover::after{opacity:.8} }
+.fl-tick[aria-current="true"]::after{height:2px;opacity:1}
+.fl-arrows{display:flex;gap:6px}
+.fl .fl-arrow{width:36px;height:36px;display:grid;place-items:center}
+.fl-arrow svg{width:13px;height:13px}
+.fl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fl-qv{width:min(880px,92vw);max-width:none;max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;background:#f7f8fa;color:var(--ink);overflow:auto;
+  box-shadow:0 40px 80px -34px rgba(10,12,16,.6);opacity:0;transform:translateY(16px) scale(.985);transition:opacity .26s ease,transform .34s cubic-bezier(.2,.7,.2,1)}
+.fl-qv.is-open{opacity:1;transform:none}
+.fl-qv::backdrop{background:rgba(20,23,28,.4);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transition:opacity .26s ease}
+.fl-qv.is-open::backdrop{opacity:1}
+.fl-panel{display:grid;grid-template-columns:46% 1fr}
+.fl-qpic{position:relative;min-height:min(560px,70vh);background:var(--tile)}
+.fl-qshot{position:absolute;left:9%;top:7%;width:82%;height:86%;object-fit:contain;opacity:0;filter:drop-shadow(0 16px 16px rgba(20,23,28,.16))}
+.fl-qshot.is-on{opacity:1}
+.fl-qbody{display:flex;flex-direction:column;padding:22px 26px 24px}
+.fl-qtop{display:flex;align-items:center;justify-content:space-between}
+.fl-qlook{color:var(--muted)}
+.fl .fl-close{width:36px;height:36px;margin:-6px -8px 0 0;display:grid;place-items:center}
+.fl-close svg{width:12px;height:12px}
+.fl-qname{margin:18px 0 0;font:500 clamp(26px,3.4vh,34px)/1.02 var(--sans);font-stretch:116%;letter-spacing:-.025em}
+.fl-qprice{margin:10px 0 0;font:400 15px/1 var(--mono)}
+.fl-qdesc{margin:16px 0 0;max-width:38ch;font:400 14.5px/1.5 var(--sans);color:var(--muted)}
+.fl-qlist{list-style:none;margin:18px 0 0;padding:0}
+.fl-qlist li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;box-shadow:0 -1px 0 var(--hair);font:400 13px/1.3 var(--sans)}
+.fl-qlist b{font:400 10px/1.7 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.fl-qsize{margin:auto 0 0;padding-top:20px;color:var(--muted)}
+.fl-sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:9px}
+.fl .fl-size{height:38px;text-align:center;background:rgba(20,23,28,.06);font:500 11px/1 var(--mono);letter-spacing:.04em;transition:background .18s,color .18s}
+@media (hover:hover){ .fl .fl-size:hover{background:rgba(20,23,28,.13)} }
+.fl .fl-size[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fl .fl-qbuy{height:42px;margin-top:10px}
+.fl-qnote{margin:12px 0 0;text-align:center;color:var(--muted)}
+@container (width < 1240px){ .fl-hint{display:none} }
+@container (width < 1100px){ .fl-locale{display:none} }
+@container (aspect-ratio < 13/9) or (width < 960px){
+  .fl-links,.fl-locale,.fl-eyebrow,.fl-side,.fl-hint,.fl-stage::before,.fl-col::before,.fl-col::after{display:none}
+  .fl-nav{grid-template-columns:1fr auto}
+  .fl-stage{inset:0 0 auto 0;height:62cqh}
+  .fl-col{top:calc(62cqh + 8px);bottom:auto;right:var(--m);width:auto}
+  .fl-h1{margin:0;font-size:min(8cqw,4.4cqh)}
+  .fl-card{margin-top:58px;flex:none;padding:8px;display:grid;grid-template-columns:76px 1fr;column-gap:12px;align-items:center}
+  .fl-tile{width:76px;height:76px;min-height:0}
+  .fl .fl-fav{right:0;top:0;width:28px;height:28px}
+  .fl-fav svg{width:13px;height:13px}
+  .fl-info{padding:0}
+  .fl-actions{grid-column:1/-1;margin-top:8px}
+  .fl-ctrl{right:auto;left:var(--m);bottom:auto;top:calc(62cqh + 8px + 2.04 * min(8cqw,4.4cqh) + 11px);flex-direction:row-reverse;gap:14px}
+  .fl-fig{left:34%;bottom:3.5%;height:75%}
+}
+@container (width < 360px){ .fl-count{display:none} }
+@media (max-width:979px), (max-aspect-ratio:37/25){
+  .fl{height:max(100svh,770px)}
+  .fl-qv{width:min(92vw,560px);max-height:92vh;max-height:92dvh}
+  .fl-panel{grid-template-columns:1fr}
+  .fl-qpic{min-height:32vh}
+  .fl-qbody{padding:16px 18px 18px}
+  .fl-qname{margin-top:10px}
+  .fl-qdesc{margin-top:10px}
+  .fl-qlist{margin-top:12px}
+  .fl-qsize{padding-top:14px}
+}
+@media (prefers-reduced-motion:reduce){ .fl *,.fl *::before,.fl *::after,.fl-qv::backdrop{transition-duration:.01ms !important} }
+</style>
+</head>
+<body>
+<section class="fl" aria-label="Fellgate outerwear, Fall–Winter 26">
+  <header class="fl-nav">
+    <a class="fl-brand" href="#">Fellgate</a>
+    <nav class="fl-links" aria-label="Main">
+      <a href="#"><span>01</span>New Arrivals</a>
+      <a href="#" aria-current="page"><span>02</span>Outerwear</a>
+      <a href="#"><span>03</span>Journal</a>
+      <a href="#"><span>04</span>Stores</a>
+    </nav>
+    <div class="fl-tools fl-label">
+      <span class="fl-locale">EN / USD</span>
+      <a href="#">Search</a>
+      <a href="#" class="fl-cart">Cart <b>0</b></a>
+    </div>
+  </header>
+  <div class="fl-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Five coats in a line. Drag sideways or use the arrow keys to bring the next one forward.">
+    <div class="fl-fig" data-i="0"><img src="https://cdn.foldline.co/assets/first-look/look-01.webp" width="551" height="1317" alt="Model in a cobalt suede aviator jacket with a cream shearling collar" decoding="async"></div>
+    <div class="fl-fig" data-i="1"><img src="https://cdn.foldline.co/assets/first-look/look-02.webp" width="434" height="1364" alt="Model in a cropped chrome silver puffer jacket" decoding="async"></div>
+    <div class="fl-fig" data-i="2"><img src="https://cdn.foldline.co/assets/first-look/look-03.webp" width="536" height="1344" alt="Model in a long belted oxblood leather trench coat" decoding="async"></div>
+    <div class="fl-fig" data-i="3"><img src="https://cdn.foldline.co/assets/first-look/look-04.webp" width="559" height="1403" alt="Model in a glossy green hooded shell jacket" decoding="async"></div>
+    <div class="fl-fig" data-i="4"><img src="https://cdn.foldline.co/assets/first-look/look-05.webp" width="382" height="1405" alt="Model in an oversized orange satin bomber jacket" decoding="async"></div>
+  </div>
+  <div class="fl-col">
+    <p class="fl-eyebrow fl-label">Fall–Winter 26 / Outerwear</p>
+    <h1 class="fl-h1">Wear the One<br>Loud Thing.</h1>
+    <aside class="fl-card" aria-label="Selected coat">
+      <div class="fl-tile">
+        <img class="fl-shot is-on" src="https://cdn.foldline.co/assets/first-look/product-01.webp" width="816" height="900" alt="" decoding="async">
+        <img class="fl-shot" src="https://cdn.foldline.co/assets/first-look/product-02.webp" width="736" height="900" alt="" decoding="async">
+        <img class="fl-shot" src="https://cdn.foldline.co/assets/first-look/product-03.webp" width="410" height="900" alt="" decoding="async">
+        <img class="fl-shot" src="https://cdn.foldline.co/assets/first-look/product-04.webp" width="674" height="900" alt="" decoding="async">
+        <img class="fl-shot" src="https://cdn.foldline.co/assets/first-look/product-05.webp" width="738" height="900" alt="" decoding="async">
+        <button class="fl-fav" aria-pressed="false" aria-label="Add to Favourites"><svg viewBox="0 0 24 24"><path d="M12 20.5 4.6 13.4a4.9 4.9 0 0 1 0-7 4.8 4.8 0 0 1 6.9 0l.5.5.5-.5a4.8 4.8 0 0 1 6.9 0 4.9 4.9 0 0 1 0 7Z"/></svg></button>
+      </div>
+      <div class="fl-info">
+        <span class="fl-name">Altair Shearling Aviator</span>
+        <span class="fl-price">$1,180</span>
+      </div>
+      <div class="fl-actions">
+        <button class="fl-quick fl-line" aria-haspopup="dialog">Quick View</button>
+        <button class="fl-buy fl-dark" data-buy><span>Add to Cart</span></button>
+      </div>
+    </aside>
+  </div>
+  <div class="fl-side">
+    <p class="fl-label">Five Coats / One Line</p>
+    <p class="fl-sub">Five coats, each cut to carry the whole outfit on its own. Step through the line and take yours.</p>
+  </div>
+  <div class="fl-ctrl">
+    <span class="fl-hint fl-label">Drag to Step Forward</span>
+    <span class="fl-count fl-label"><b>01</b> / 05</span>
+    <span class="fl-ticks"></span>
+    <span class="fl-arrows">
+      <button class="fl-arrow fl-line" data-dir="-1" aria-label="Previous Coat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="fl-arrow fl-line" data-dir="1" aria-label="Next Coat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
+    </span>
+  </div>
+  <dialog class="fl-qv" aria-labelledby="fl-qname">
+    <div class="fl-panel">
+      <div class="fl-qpic">
+        <img class="fl-qshot is-on" src="https://cdn.foldline.co/assets/first-look/product-01.webp" width="816" height="900" alt="" decoding="async">
+        <img class="fl-qshot" src="https://cdn.foldline.co/assets/first-look/product-02.webp" width="736" height="900" alt="" decoding="async">
+        <img class="fl-qshot" src="https://cdn.foldline.co/assets/first-look/product-03.webp" width="410" height="900" alt="" decoding="async">
+        <img class="fl-qshot" src="https://cdn.foldline.co/assets/first-look/product-04.webp" width="674" height="900" alt="" decoding="async">
+        <img class="fl-qshot" src="https://cdn.foldline.co/assets/first-look/product-05.webp" width="738" height="900" alt="" decoding="async">
+      </div>
+      <div class="fl-qbody">
+        <div class="fl-qtop"><span class="fl-qlook fl-label">Look 01 / 05</span>
+          <button class="fl-close fl-line" aria-label="Close Quick View"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m1.5 1.5 10 10M11.5 1.5l-10 10"/></svg></button></div>
+        <h2 class="fl-qname" id="fl-qname">Altair Shearling Aviator</h2>
+        <p class="fl-qprice">$1,180</p>
+        <p class="fl-qdesc"></p>
+        <ul class="fl-qlist"><li><b></b><span></span></li><li><b></b><span></span></li><li><b></b><span></span></li></ul>
+        <p class="fl-qsize fl-label">Size</p>
+        <div class="fl-sizes" role="group" aria-label="Size">
+          <button class="fl-size" aria-pressed="false">XS</button>
+          <button class="fl-size" aria-pressed="false">S</button>
+          <button class="fl-size" aria-pressed="true">M</button>
+          <button class="fl-size" aria-pressed="false">L</button>
+          <button class="fl-size" aria-pressed="false">XL</button>
+        </div>
+        <button class="fl-qbuy fl-dark" data-buy><span>Add to Cart</span></button>
+        <p class="fl-qnote fl-label">Free Shipping and 30-Day Returns</p>
+      </div>
+    </div>
+  </dialog>
+  <p class="fl-sr" aria-live="polite"></p>
+</section>
+<footer class="page-foot">Coats, journal and stores continue here.</footer>
+<script>
+(function () {
+  var root = document.querySelector('.fl');
+  if (!root) return;
+  root.classList.add('is-live');
+  function $(s) { return root.querySelector(s); }
+  function $$(s) { return [].slice.call(root.querySelectorAll(s)); }
+  var stage = $('.fl-stage'), figs = $$('.fl-fig'), N = figs.length;
+  var LOOKS = [
+    { name: 'Altair Shearling Aviator', price: '$1,180', w: 551, h: 1317, ax: .50, rel: 1.00,
+      desc: 'An oversized aviator in cobalt suede, lined edge to edge in curly cream shearling.',
+      facts: [['Collar', '18 mm curly merino'], ['Shell', 'Water-repellent suede'], ['Hem', 'Buckles at both sides']] },
+    { name: 'Halo Cropped Puffer', price: '$640', w: 434, h: 1364, ax: .45, rel: 1.06,
+      desc: 'A cropped puffer in mirror-bright ripstop that zips up past the chin.',
+      facts: [['Fill', '800-fill goose down'], ['Shell', 'Foil-coated ripstop'], ['Hem', 'Elastic, waist length']] },
+    { name: 'Marlow Leather Trench', price: '$1,460', w: 536, h: 1344, ax: .46, rel: 1.00,
+      desc: 'A long belted trench cut from glazed lambskin, made to be worn open or tied.',
+      facts: [['Leather', 'Glazed lambskin'], ['Lining', 'Full cupro lining'], ['Belt', 'Same hide, tie front']] },
+    { name: 'Squall Gloss Shell', price: '$520', w: 559, h: 1403, ax: .48, rel: 1.07,
+      desc: 'A three-layer shell with a storm hood and a wet-look finish that sheds rain.',
+      facts: [['Shell', '3-layer, 20K waterproof'], ['Seams', 'Fully taped'], ['Pockets', 'Four, sealed zips']] },
+    { name: 'Ember Satin Bomber', price: '$420', w: 382, h: 1405, ax: .52, rel: 1.00,
+      desc: 'An oversized bomber in heavy satin with black rib trims and a quilted lining.',
+      facts: [['Shell', 'Heavy satin'], ['Lining', 'Quilted, lightly padded'], ['Zip', 'Two-way, opens at the hem']] }
+  ];
+  var Q  = [-1, 0, 1, 2, 3, 4, 5];
+  var DX = [-.3375, 0, .35125, .605, .8, .95125, 1.05625];
+  var SC = [1.42, 1, .75, .57, .44, .34, .27];
+  var BL = [17.4, 0, 2.9, 5.2, 7.5, 10.4, 12.7];
+  function lerpAt(arr, q) {
+    var i = Math.max(0, Math.min(Q.length - 2, Math.floor(q) + 1));
+    return arr[i] + (arr[i + 1] - arr[i]) * (q - Q[i]);
+  }
+  var BASE = .775, BASE_STACKED = .75;
+  var p = 0, target = 0, W = 1, H = 1, raf = 0, current = -1, dragging = false, stacked = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var shots = $$('.fl-shot'), qshots = $$('.fl-qshot'), info = $('.fl-info'), hint = $('.fl-hint'), live = $('.fl-sr'), ticks = $('.fl-ticks');
+  var side = $('.fl-side'), opener = $('.fl-quick'), favBtn = $('.fl-fav'), fav = [], qv = $('.fl-qv'), cart = 0;
+  LOOKS.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.className = 'fl-tick'; b.setAttribute('aria-label', 'Show Coat ' + (i + 1));
+    b.addEventListener('click', function () { goTo(i); });
+    ticks.appendChild(b);
+  });
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function geo() {
+    var r = stage.getBoundingClientRect();
+    W = r.width; H = r.height;
+    stacked = getComputedStyle(side).display === 'none';
+  }
+  function place() {
+    var base = H * (stacked ? BASE_STACKED : BASE);
+    var feet = H * (stacked ? .965 : .935);
+    var horizon = feet - base * .58;
+    var x0 = W * (stacked ? .34 : .43);
+    for (var i = 0; i < N; i++) {
+      var q = mod(i - p, N);
+      var dx, s, b, o, z;
+      if (q > 4) {
+        var u = q - 4;
+        if (u < .5) { var a = u * 2; dx = DX[5] + (DX[6] - DX[5]) * a; s = SC[5] + (SC[6] - SC[5]) * a; b = BL[5] + (BL[6] - BL[5]) * a; o = 1 - a; z = 5; }
+        else { var c = (u - .5) * 2; dx = DX[0] + (DX[1] - DX[0]) * c; s = SC[0] + (SC[1] - SC[0]) * c; b = BL[0] + (BL[1] - BL[0]) * c; o = c; z = 200; }
+      } else { dx = lerpAt(DX, q); s = lerpAt(SC, q); b = lerpAt(BL, q); o = 1; z = 100 - Math.round(q * 10); }
+      var L = LOOKS[i], fh = base * L.rel, fw = fh * L.w / L.h;
+      var cx = x0 + dx * base;
+      var bottom = horizon + (feet - horizon) * s;
+      var el = figs[i];
+      el.style.width = fw + 'px'; el.style.height = fh + 'px';
+      el.style.transform = 'translate3d(' + (cx - L.ax * fw * s) + 'px,' + (bottom - fh * s) + 'px,0) scale(' + s + ')';
+      var blur = b * base / 1000;
+      el.style.filter = blur > .15 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+      el.style.opacity = o.toFixed(3);
+      el.style.zIndex = z;
+      if (Math.round(q) % N === 0) el.removeAttribute('data-back'); else el.setAttribute('data-back', '');
+    }
+    var idx = mod(Math.round(p), N);
+    if (idx !== current) setLook(idx);
+  }
+  function setLook(i) {
+    var first = current === -1; current = i;
+    var L = LOOKS[i], n = ('0' + (i + 1)).slice(-2);
+    $('.fl-count b').textContent = n;
+    [].forEach.call(ticks.children, function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    shots.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+    opener.setAttribute('aria-label', 'Quick View: ' + L.name + ', ' + L.price);
+    favBtn.setAttribute('aria-pressed', fav[i] ? 'true' : 'false');
+    function fill() {
+      $('.fl-name').textContent = L.name; $('.fl-price').textContent = L.price;
+      info.classList.remove('is-out');
+    }
+    if (first || reduce) { fill(); } else { info.classList.add('is-out'); setTimeout(fill, 190); }
+    live.textContent = 'Look ' + n + ': ' + L.name + ', ' + L.price;
+  }
+  var last = 0;
+  function tick(now) {
+    raf = 0;
+    if (!dragging) {
+      var d = target - p, dt = last ? Math.min(64, now - last) : 16.7;
+      if (reduce || Math.abs(d) < .0015) p = target; else p += d * (1 - Math.pow(.89, dt / 16.7));
+    }
+    last = now;
+    place();
+    if (!dragging && p !== target) raf = requestAnimationFrame(tick); else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  function touched() { hint.classList.add('is-off'); }
+  function go(dir) { target = Math.round(target) + dir; touched(); kick(); }
+  function goTo(i) {
+    var cur = mod(Math.round(target), N), fwd = mod(i - cur, N);
+    target = Math.round(target) + (fwd <= N / 2 ? fwd : fwd - N); touched(); kick();
+  }
+  var sx = 0, sy = 0, sp = 0, moved = 0, lastX = 0, lastT = 0, vel = 0, pid = null;
+  function unit() { return (DX[2] - DX[1]) * H * (stacked ? BASE_STACKED : BASE); }
+  function release(e, tap) {
+    pid = null;
+    if (dragging) {
+      dragging = false; stage.classList.remove('is-dragging');
+      if (!tap || e.timeStamp - lastT > 80) vel = 0;
+      target = Math.round(p + Math.max(-.6, Math.min(.6, vel * .18))); kick();
+    } else if (tap && moved < 6) {
+      var f = e.target.closest && e.target.closest('.fl-fig[data-back]');
+      if (f) goTo(+f.getAttribute('data-i'));
+    }
+  }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    pid = e.pointerId; sx = lastX = e.clientX; sy = e.clientY; sp = p; moved = 0; vel = 0; lastT = e.timeStamp;
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
+    if (e.pointerType === 'mouse' && !(e.buttons & 1)) { release(e, false); return; }
+    var dx = e.clientX - sx;
+    moved = Math.max(moved, Math.abs(dx), Math.abs(e.clientY - sy));
+    if (!dragging && Math.abs(dx) > 6) {
+      dragging = true; stage.classList.add('is-dragging'); touched();
+      sp = p; sx = lastX = e.clientX; dx = 0;
+      try { stage.setPointerCapture(pid); } catch (err) {}
+    }
+    if (!dragging) return;
+    p = sp - dx / unit();
+    var dt = Math.max(1, e.timeStamp - lastT);
+    vel = .7 * vel + .3 * (-(e.clientX - lastX) / unit() / dt * 1000);
+    lastX = e.clientX; lastT = e.timeStamp; kick();
+  });
+  stage.addEventListener('pointerup', function (e) { if (e.pointerId === pid) release(e, true); });
+  stage.addEventListener('pointercancel', function (e) { if (e.pointerId === pid) release(e, false); });
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+  });
+  $$('.fl-arrow').forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-dir')); }); });
+  function openQv() {
+    var i = current, L = LOOKS[i];
+    qshots.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+    $('.fl-qlook').textContent = 'Look ' + ('0' + (i + 1)).slice(-2) + ' / 05';
+    $('.fl-qname').textContent = L.name; $('.fl-qprice').textContent = L.price; $('.fl-qdesc').textContent = L.desc;
+    $$('.fl-qlist li').forEach(function (li, k) { li.children[0].textContent = L.facts[k][0]; li.children[1].textContent = L.facts[k][1]; });
+    if (!qv.open) qv.showModal();
+    void qv.offsetWidth;
+    qv.classList.add('is-open');
+  }
+  function closeQv() {
+    if (!qv.open || !qv.classList.contains('is-open')) return;
+    qv.classList.remove('is-open');
+    setTimeout(function () { qv.close(); opener.focus(); }, reduce ? 0 : 300);
+  }
+  opener.addEventListener('click', openQv);
+  $('.fl-tile').addEventListener('click', function (e) { if (!e.target.closest('.fl-fav')) openQv(); });
+  favBtn.addEventListener('click', function () {
+    var i = current; fav[i] = !fav[i];
+    favBtn.setAttribute('aria-pressed', fav[i] ? 'true' : 'false');
+  });
+  $('.fl-close').addEventListener('click', closeQv);
+  qv.addEventListener('cancel', function (e) { e.preventDefault(); closeQv(); });
+  qv.addEventListener('click', function (e) { if (e.target === qv) closeQv(); });
+  var sizes = $$('.fl-size');
+  sizes.forEach(function (s) {
+    s.addEventListener('click', function () { sizes.forEach(function (o) { o.setAttribute('aria-pressed', o === s ? 'true' : 'false'); }); });
+  });
+  $$('[data-buy]').forEach(function (buy) {
+    buy.addEventListener('click', function () {
+      cart++; $('.fl-cart b').textContent = cart;
+      var t = buy.firstElementChild; t.textContent = 'Added to Cart';
+      setTimeout(function () { t.textContent = 'Add to Cart'; }, 1400);
+    });
+  });
+  var m = /[?&]look=(\d)/.exec(location.search);
+  if (m) { p = target = Math.max(1, Math.min(N, +m[1])) - 1; }
+  function layout() { geo(); place(); }
+  window.addEventListener('resize', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  window.addEventListener('load', layout);
+  layout();
+  if (/[?&]qv=1/.test(location.search)) openQv();
+})();
+</script>
+</body>
+</html>
